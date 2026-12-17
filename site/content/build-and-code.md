@@ -52,7 +52,7 @@ sections:
     title: "Firmware"
     steps:
       - title: "Order and check the boards"
-        body: "Order the circuit boards from the manufacturing files in the Hardware repository, preferably assembled."
+        body: "Order the circuit boards from the manufacturing files in the Hardware repository, preferably assembled. The tagged release is `biorxiv-v1`; a later main-board revision is on the `main` branch, and its boards have not been manufactured or tested."
         href: "/docs/manual/hardware/ordering-pcbs.html"
         ctaLabel: "How to order"
       - title: "Flash every module board"
@@ -91,10 +91,10 @@ sections:
     links:
       - label: "Software — PC application and module firmware"
         href: "https://github.com/Open-BeatBox/Open-BeatBox_Software"
-        note: "AGPL-3.0. Development version."
+        note: "AGPL-3.0. The `main` branch holds the `V0.0.rc` release candidate, for testing; not a validated release."
       - label: "Hardware — CAD and circuit boards"
         href: "https://github.com/Open-BeatBox/Open-BeatBox_Hardware"
-        note: "CERN-OHL-S-2.0"
+        note: "CERN-OHL-S-2.0. Release `biorxiv-v1`; the mechanical design is still being revised."
       - label: "Firmware repository"
         href: "https://github.com/Open-BeatBox/Open-BeatBox_Firmware"
         note: "Placeholder. The firmware source is in the Software repository, under micropython/."

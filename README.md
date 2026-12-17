@@ -97,7 +97,7 @@ Open-BeatBox_Hardware · Open-BeatBox_Software · Open-BeatBox_Firmware
 
 ## Project status
 
-Open-BEATBox is a **working platform under active development**: boxes have been built and the tutorials are in use, but the software is a development version, and cost figures, protocol templates and some details are still being validated. The manual keeps an honest [list of open points](https://open-beatbox.github.io/docs/manual/project/status.html).
+Open-BEATBox is a **working platform under active development**: boxes have been built and the tutorials are in use, but the software is a development version, and cost figures, protocol templates and some details are still being validated. A firmware and PC-application release candidate (`V0.0.rc`) is on the `main` branch of the public Software repository for testing; it is not a validated release. The final circuit-board files are identified (only the main board changed in the last revision); those boards are being ordered and have not been manufactured or tested, and the mechanical design is still being revised. The manual keeps an honest [list of open points](https://open-beatbox.github.io/docs/manual/project/status.html).
 
 ---
 
