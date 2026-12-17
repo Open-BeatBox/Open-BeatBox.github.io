@@ -18,11 +18,11 @@ sections:
     title: "Resource categories"
     cards:
       - title: "Hardware"
-        body: "CAD, enclosure, eight KiCad circuit boards with manufacturing files, and mechanical designs (V2 and V3), as release `biorxiv-v1`. A later main-board revision is not published yet, and the mechanical design is still being revised. Licensed CERN-OHL-S-2.0."
+        body: "CAD, enclosure, eight KiCad circuit boards with manufacturing files, and mechanical designs (V2 and V3), as release `biorxiv-v1`. A later main-board revision is on the `main` branch, and the mechanical design is still being revised. Licensed CERN-OHL-S-2.0."
       - title: "Firmware"
         body: "Reserved for stand-alone firmware releases (GPL-3.0). The module firmware, written in MicroPython, is currently published in the Software repository."
       - title: "Software"
-        body: "The PC control application, the MicroPython module firmware and a command-line test tool. Development version; the `V0.0.rc` release candidate is not published here yet. Licensed AGPL-3.0."
+        body: "The PC control application, the MicroPython module firmware and a command-line test tool. The `main` branch holds the `V0.0.rc` release candidate, for testing. Licensed AGPL-3.0."
       - title: "Documentation"
         body: "The Sphinx manual: how it works, build guide, hardware, software, firmware and CAN protocol, troubleshooting. Licensed CC-BY-4.0."
       - title: "Build guides"

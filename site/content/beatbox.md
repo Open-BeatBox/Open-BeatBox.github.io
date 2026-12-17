@@ -36,21 +36,21 @@ sections:
         body: |
           Open-BEATBox is built from independent modules in a laser-cut plexiglass enclosure with 3D-printed parts: a **feeder**, two **touch/response screens**, a **photobeam gate (tunnel)**, a **lighting** module with white, red and infrared LEDs, and a **main module** that links the box to your PC. An optional **nosepoke** module is also available.
 
-          Every module has a custom circuit board built around an **RP2040** microcontroller and a **CAN bus** controller. Eight board designs (KiCad) and the mechanical design (CAD, V3) are published as release `biorxiv-v1`. A later revision of the main board has been identified as the final electronics; it is not in the public Hardware repository yet and its boards have not been manufactured or tested. The mechanical design is still being revised. The box runs from a single 12 V supply.
+          Every module has a custom circuit board built around an **RP2040** microcontroller and a **CAN bus** controller. Eight board designs (KiCad) and the mechanical design (CAD, V3) are published as release `biorxiv-v1`. A later revision of the main board has been identified as the final electronics; it is on the `main` branch of the Hardware repository, and its boards have not been manufactured or tested. The mechanical design is still being revised. The box runs from a single 12 V supply.
 
           See the [hardware chapter of the manual](/docs/manual/hardware/index.html).
       - heading: "Software stack"
         body: |
           The firmware of each module is written in **MicroPython**. A **PC application** (Python, with a graphical interface) runs the training protocol — five stages from "collect a pellet" to "choose the correct screen" — and writes the results to **CSV files**. A small **command-line tool** lets you test every module without the application.
 
-          The software is a development version. A release candidate, `V0.0.rc`, has been tagged in the development repository for extensive testing; it is not validated and is not in the public Software repository yet. See the [software chapter of the manual](/docs/manual/software/index.html) and the [open points](/docs/manual/project/status.html).
+          The software is a development version. A release candidate, `V0.0.rc`, is on the `main` branch of the Software repository for extensive testing; it is not a validated release. See the [software chapter of the manual](/docs/manual/software/index.html) and the [open points](/docs/manual/project/status.html).
   - type: "roadmap"
     title: "Versions & status"
     items:
       - label: "biorxiv-v1 – Public release"
         description: "Hardware, Software and Documentation as described in the preprint, archived on Zenodo."
       - label: "V0.0.rc – Firmware and PC application release candidate"
-        description: "Tagged in the development repository for extensive testing. Not validated, and not in the public Software repository yet."
+        description: "On the `main` branch of the Software repository for extensive testing. Not a validated release."
       - label: "Final circuit boards – being ordered"
         description: "The final electronics files are identified; only the main board changed in the last revision. The boards are not manufactured or tested yet."
       - label: "Mechanics – revision in progress"
