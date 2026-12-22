@@ -8,7 +8,6 @@ import rehypeSanitize from "rehype-sanitize";
 import remarkGfm from "remark-gfm";
 import { FeatureCard, LinkItem, Section, Step } from "@/types/content";
 import "./ContentSections.css";
-import ContactForm from "./ContactForm";
 
 type Props = {
   sections?: Section[];
@@ -870,18 +869,6 @@ const ContentSections: React.FC<Props> = ({ sections }) => {
                       </ReactMarkdown>
                     </details>
                   ))}
-                </div>
-              </section>
-            );
-          case "contactForm":
-            return (
-              <section key={key} className="section">
-                <SectionIntro title={section.title} />
-                <div className="glass-card">
-                  <p className="mb-4 text-sm text-slate-200">
-                    Send a message and we will follow up shortly.
-                  </p>
-                  <ContactForm fields={section.fields} />
                 </div>
               </section>
             );
