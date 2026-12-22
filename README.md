@@ -80,8 +80,8 @@ The MATLAB/Arduino implementation and the analysis code used for the behavioural
 | **Website** *(this repository)* | [Open-BeatBox.github.io](https://github.com/Open-BeatBox/Open-BeatBox.github.io) | The public website; the pipeline that builds and publishes the manual | AGPL-3.0 |
 | **Documentation** | [Open-BeatBox_Documentation](https://github.com/Open-BeatBox/Open-BeatBox_Documentation) | The manual (Sphinx source), assembly tutorials, Master BOM, notes, media | CC-BY-4.0 |
 | **Hardware** | [Open-BeatBox_Hardware](https://github.com/Open-BeatBox/Open-BeatBox_Hardware) | CAD, enclosure, KiCad circuit boards, manufacturing files | CERN-OHL-S-2.0 |
-| **Software** | [Open-BeatBox_Software](https://github.com/Open-BeatBox/Open-BeatBox_Software) | PC application, module firmware (MicroPython), test command-line tool | AGPL-3.0-or-later |
-| **Firmware** | [Open-BeatBox_Firmware](https://github.com/Open-BeatBox/Open-BeatBox_Firmware) | Placeholder pointing to the Software repository, where the firmware is; no release of its own | GPL-3.0 |
+| **Software & Firmware** | [Open-BeatBox_Software](https://github.com/Open-BeatBox/Open-BeatBox_Software) | PC application, module firmware (MicroPython), test command-line tool | AGPL-3.0-or-later |
+| **Firmware (pointer)** | [Open-BeatBox_Firmware](https://github.com/Open-BeatBox/Open-BeatBox_Firmware) | Pointer repository only (firmware source lives in `Open-BeatBox_Software/micropython/`; no release of its own) | Pointer only (source is AGPL-3.0-or-later in Software) |
 
 ```text
 Open-BeatBox.github.io  (this repository)
@@ -185,8 +185,7 @@ While the Documentation repository is private, the workflow needs a repository s
 
 Open-BEATBox uses layer-specific open licences:
 
-- **Website and software:** GNU AGPLv3 — [`LICENSE`](./LICENSE) here and in [Open-BeatBox_Software](https://github.com/Open-BeatBox/Open-BeatBox_Software).
-- **Firmware:** GNU GPLv3 — [Open-BeatBox_Firmware](https://github.com/Open-BeatBox/Open-BeatBox_Firmware).
+- **Website, software and module firmware:** GNU AGPLv3 (`AGPL-3.0-or-later`) — [`LICENSE`](./LICENSE) here and in [Open-BeatBox_Software](https://github.com/Open-BeatBox/Open-BeatBox_Software). (`Open-BeatBox_Firmware` is a pointer repository only.)
 - **Hardware:** CERN OHL-S v2 (strongly reciprocal) — [Open-BeatBox_Hardware](https://github.com/Open-BeatBox/Open-BeatBox_Hardware).
 - **Documentation:** CC-BY-4.0 — [Open-BeatBox_Documentation](https://github.com/Open-BeatBox/Open-BeatBox_Documentation).
 
@@ -213,7 +212,7 @@ Each repository also has a `CITATION.cff` file, so GitHub's **Cite this reposito
 
 ## Contributing
 
-Contributions of every size are welcome. The [contributing guide](https://open-beatbox.github.io/docs/manual/contributing.html) explains which repository takes which contribution. Questions and ideas: [Discussions](https://github.com/Open-BeatBox/Open-BeatBox.github.io/discussions). Website tasks: [`site/BEATBOX_IMPACT_REDESIGN_TODO.md`](./site/BEATBOX_IMPACT_REDESIGN_TODO.md).
+Contributions of every size are welcome. The [contributing guide](https://open-beatbox.github.io/docs/manual/contributing.html) explains which repository takes which contribution. Questions and ideas: [Discussions](https://github.com/Open-BeatBox/Open-BeatBox.github.io/discussions).
 
 ## Contact
 

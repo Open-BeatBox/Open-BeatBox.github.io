@@ -2,14 +2,17 @@ node_modules/
 .next/
 site/.next/
 site/out/
+site/public/docs/manual/
 resources/docs-site/
 docs/_build/
 dist/
 __pycache__/
 *.pyc
 *.log
+*.tsbuildinfo
 .env.local
 site/.env.local
+.claude/
 agent.md
 agents/
 

@@ -12,8 +12,6 @@ sections:
     title: "Who uses Open-BEATBox?"
     body: |
       Open-BEATBox is designed for behavioral neuroscience labs, preclinical platforms, and facilities interested in open, ecological monitoring and operant tasks in the home cage.
-
-      <!-- TODO: add a map or list of early adopters when available. -->
   - type: "links"
     title: "Join the community"
     links:
@@ -25,8 +23,9 @@ sections:
         note: "Which repository takes what, and how contributions are licensed."
       - label: "Code of Conduct"
         href: "https://github.com/Open-BeatBox/.github/blob/main/CODE_OF_CONDUCT.md"
+        note: "Community standards for respectful, inclusive collaboration across all repositories."
       - label: "Report a build problem"
-        href: "https://github.com/Open-BeatBox/Open-BeatBox.github.io/issues/new/choose"
+        href: "https://github.com/Open-BeatBox/Open-BeatBox_Documentation/issues/new/choose"
         note: "Build reports and part substitutions that worked are especially useful."
   - type: "faq"
     title: "FAQ"
@@ -47,11 +46,19 @@ sections:
       **The release you used:** each release of the [Hardware](https://github.com/Open-BeatBox/Open-BeatBox_Hardware/releases), [Software](https://github.com/Open-BeatBox/Open-BeatBox_Software/releases) and [Documentation](https://github.com/Open-BeatBox/Open-BeatBox_Documentation/releases) repositories is archived on Zenodo with its own DOI (release `biorxiv-v1` for the preprint: Hardware [10.5281/zenodo.24080048](https://doi.org/10.5281/zenodo.24080048), Software [10.5281/zenodo.24080479](https://doi.org/10.5281/zenodo.24080479), Documentation [10.5281/zenodo.24080481](https://doi.org/10.5281/zenodo.24080481)). The firmware has no record of its own: it is part of the Software repository, so cite that record.
 
       Each repository carries a `CITATION.cff` file, so GitHub's **Cite this repository** button gives you APA and BibTeX directly.
-  - type: "list"
-    title: "Tutorials"
-    items:
-      - "Assembly overview"
-      - "Your first training stage (S1)"
-      - "Reading the CSV result files"
+  - type: "links"
+    title: "Quick-start guides"
+    links:
+      - label: "Assembly overview & 7-step build guide"
+        href: "/docs/manual/build/"
+        note: "Parts, fabrication, flashing, and module-by-module assembly tutorials."
+      - label: "Interactive assembly checklist"
+        href: "/docs/beatbox-assembly-tutorial.html"
+        note: "Check off steps at the bench with local progress saving."
+      - label: "Your first training stage (S1–S4)"
+        href: "/docs/manual/software/stages.html"
+        note: "How the operant stages work in the PC control application."
+      - label: "Reading the CSV result files"
+        href: "/docs/manual/software/data-output.html"
+        note: "Event and trial CSV columns for Excel, R, or Python."
 ---
-

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import ReactMarkdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
@@ -46,6 +46,30 @@ const MediaFill = ({
 const markdownPlugins = [remarkGfm];
 const rehypePlugins = [rehypeRaw, rehypeSanitize];
 
+const isExternalHref = (href?: string) => Boolean(href && /^https?:\/\//i.test(href));
+
+const MarkdownLink = (props: React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
+  <a
+    {...props}
+    className="link"
+    target={isExternalHref(props.href) ? "_blank" : undefined}
+    rel={isExternalHref(props.href) ? "noopener noreferrer" : undefined}
+  />
+);
+
+const InlineMarkdown = ({ text, className }: { text: string; className?: string }) => (
+  <ReactMarkdown
+    remarkPlugins={markdownPlugins}
+    rehypePlugins={rehypePlugins}
+    components={{
+      a: MarkdownLink,
+      p: ({ children }) => <span className={className}>{children}</span>,
+    }}
+  >
+    {text}
+  </ReactMarkdown>
+);
+
 const SectionIntro = ({
   title,
   subtitle,
@@ -62,15 +86,27 @@ const SectionIntro = ({
 const isRichStep = (step: Step): step is Exclude<Step, string> =>
   typeof step === "object";
 
-const ResourceLink = ({ link }: { link: LinkItem }) => (
-  <a href={link.href} className="resource-card" target="_blank" rel="noreferrer">
-    <span className="resource-card-label">{link.label}</span>
-    {link.note && <span className="resource-card-note">{link.note}</span>}
-    <span className="resource-card-arrow" aria-hidden>
-      &#8599;
-    </span>
-  </a>
-);
+const ResourceLink = ({ link }: { link: LinkItem }) => {
+  const external = isExternalHref(link.href);
+  return (
+    <a
+      href={link.href}
+      className="resource-card"
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
+    >
+      <span className="resource-card-label">{link.label}</span>
+      {link.note && (
+        <span className="resource-card-note">
+          <InlineMarkdown text={link.note} />
+        </span>
+      )}
+      <span className="resource-card-arrow" aria-hidden>
+        {external ? "\u2197" : "\u2192"}
+      </span>
+    </a>
+  );
+};
 
 const FeatureCardView = ({
   card,
@@ -92,11 +128,19 @@ const FeatureCardView = ({
           <h3 className="card-title">{card.title}</h3>
         </div>
       </div>
-      <p className="card-body">{card.body}</p>
+      <p className="card-body">
+        <InlineMarkdown text={card.body} />
+      </p>
       {card.links && card.links.length > 0 && (
         <div className="card-link-list">
           {card.links.map((link) => (
-            <a key={link.label} href={link.href} className="link" target="_blank" rel="noreferrer">
+            <a
+              key={link.label}
+              href={link.href}
+              className="link"
+              target={isExternalHref(link.href) ? "_blank" : undefined}
+              rel={isExternalHref(link.href) ? "noopener noreferrer" : undefined}
+            >
               {link.label}
             </a>
           ))}
@@ -115,8 +159,15 @@ const FeatureCardView = ({
   const style = card.color ? { background: card.color } : undefined;
 
   if (card.href) {
+    const external = isExternalHref(card.href);
     return (
-      <a href={card.href} className={className} style={style} target="_blank" rel="noreferrer">
+      <a
+        href={card.href}
+        className={className}
+        style={style}
+        target={external ? "_blank" : undefined}
+        rel={external ? "noopener noreferrer" : undefined}
+      >
         {content}
       </a>
     );
@@ -129,7 +180,12 @@ const ContentSections: React.FC<Props> = ({ sections }) => {
   const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(
     null
   );
+  const [siteOrigin, setSiteOrigin] = useState<string>("");
   const galleryRefs = useRef(new Map<string, HTMLDivElement | null>());
+
+  useEffect(() => {
+    setSiteOrigin(window.location.origin);
+  }, []);
 
   const openLightbox = useCallback((src: string, alt: string) => {
     setLightbox({ src, alt });
@@ -193,14 +249,24 @@ const ContentSections: React.FC<Props> = ({ sections }) => {
               <section key={key} className="brand-showcase">
                 <div className="brand-showcase-copy">
                   {section.logo && (
-                    <Image
-                      src={section.logo}
-                      alt="Open-BEATBox logo"
-                      width={128}
-                      height={128}
-                      className="brand-showcase-logo"
-                      priority={index === 0}
-                    />
+                    <>
+                      <Image
+                        src={section.logo}
+                        alt="Open-BEATBox logo"
+                        width={112}
+                        height={112}
+                        className="brand-showcase-logo logo-light"
+                        priority={index === 0}
+                      />
+                      <Image
+                        src="/images/beatbox-logo-dark.png"
+                        alt="Open-BEATBox logo"
+                        width={112}
+                        height={112}
+                        className="brand-showcase-logo logo-dark"
+                        priority={index === 0}
+                      />
+                    </>
                   )}
                   <div>
                     <h1 className="brand-showcase-title">{section.title}</h1>
@@ -211,16 +277,6 @@ const ContentSections: React.FC<Props> = ({ sections }) => {
                       <p className="brand-showcase-kicker">{section.kicker}</p>
                     )}
                   </div>
-                  {section.logo && (
-                    <Image
-                      src={section.logo}
-                      alt=""
-                      aria-hidden
-                      width={128}
-                      height={128}
-                      className="brand-showcase-logo brand-showcase-logo-trailing"
-                    />
-                  )}
                 </div>
                 <div className="brand-showcase-video-frame">
                   {isImageShowcase ? (
@@ -408,8 +464,8 @@ const ContentSections: React.FC<Props> = ({ sections }) => {
                           {item.title}
                         </span>
                         {item.body && (
-                          <span className="block text-sm text-slate-300">
-                            {item.body}
+                          <span className="mt-1 block text-sm text-slate-300">
+                            <InlineMarkdown text={item.body} />
                           </span>
                         )}
                       </figcaption>
@@ -442,11 +498,7 @@ const ContentSections: React.FC<Props> = ({ sections }) => {
                         <ReactMarkdown
                           remarkPlugins={markdownPlugins}
                           rehypePlugins={rehypePlugins}
-                          components={{
-                            a: (props) => (
-                              <a {...props} className="link" target="_blank" rel="noreferrer" />
-                            ),
-                          }}
+                          components={{ a: MarkdownLink }}
                           className="stat-body"
                         >
                           {item.body}
@@ -484,11 +536,7 @@ const ContentSections: React.FC<Props> = ({ sections }) => {
                   <ReactMarkdown
                     remarkPlugins={markdownPlugins}
                     rehypePlugins={rehypePlugins}
-                    components={{
-                      a: (props) => (
-                        <a {...props} className="link" target="_blank" rel="noreferrer" />
-                      ),
-                    }}
+                    components={{ a: MarkdownLink }}
                   >
                     {section.body}
                   </ReactMarkdown>
@@ -523,8 +571,8 @@ const ContentSections: React.FC<Props> = ({ sections }) => {
           case "viewer": {
             const resolvedEmbedUrl = (() => {
               if (section.embedUrl) return section.embedUrl;
-              if (section.sourcePath && typeof window !== "undefined") {
-                const absoluteSrc = new URL(section.sourcePath, window.location.origin).toString();
+              if (section.sourcePath && siteOrigin) {
+                const absoluteSrc = new URL(section.sourcePath, siteOrigin).toString();
                 return `https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(
                   absoluteSrc
                 )}`;
@@ -542,7 +590,7 @@ const ContentSections: React.FC<Props> = ({ sections }) => {
                         href={section.downloadHref}
                         className="link"
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                       >
                         {section.downloadLabel || "Download presentation"}
                       </a>
@@ -564,9 +612,9 @@ const ContentSections: React.FC<Props> = ({ sections }) => {
                     />
                   </div>
                 ) : (
-                  <p className="text-sm text-slate-300">
-                    Embed unavailable. Provide `embedUrl` or `sourcePath`.
-                  </p>
+                  <div className="viewer-frame flex items-center justify-center p-6 text-sm text-slate-300">
+                    Loading presentation preview…
+                  </div>
                 )}
                 {section.note && (
                   <p className="viewer-note">{section.note}</p>
@@ -705,7 +753,9 @@ const ContentSections: React.FC<Props> = ({ sections }) => {
                       <div>
                         <p className="font-semibold text-white">{item.label}</p>
                         {item.description && (
-                          <p className="text-sm text-slate-300">{item.description}</p>
+                          <p className="text-sm text-slate-300">
+                            <InlineMarkdown text={item.description} />
+                          </p>
                         )}
                       </div>
                     </div>
@@ -764,7 +814,11 @@ const ContentSections: React.FC<Props> = ({ sections }) => {
                               {step.icon && <span aria-hidden>{step.icon}</span>}
                               {step.title}
                             </h3>
-                            {step.body && <p>{step.body}</p>}
+                            {step.body && (
+                              <p>
+                                <InlineMarkdown text={step.body} />
+                              </p>
+                            )}
                             {step.href && (
                               <a
                                 href={step.href}
@@ -809,11 +863,7 @@ const ContentSections: React.FC<Props> = ({ sections }) => {
                       <ReactMarkdown
                         remarkPlugins={markdownPlugins}
                         rehypePlugins={rehypePlugins}
-                        components={{
-                          a: (props) => (
-                            <a {...props} className="link" target="_blank" rel="noreferrer" />
-                          ),
-                        }}
+                        components={{ a: MarkdownLink }}
                         className="mt-2 text-slate-200"
                       >
                         {item.answer}

@@ -16,6 +16,10 @@
   color: var(--text-muted);
 }
 
+.footer-links a {
+  white-space: nowrap;
+}
+
 .footer-links a:hover {
   color: var(--text-strong);
 }

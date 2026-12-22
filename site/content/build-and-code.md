@@ -15,8 +15,8 @@ sections:
     title: "Hardware build path"
     steps:
       - title: "Check the Master BOM"
-        body: "Download the CSV or XLSX, confirm the hardware revision, and resolve every row still marked for validation before ordering."
-        href: "https://open-beatbox.github.io/docs/manual/build/bom.html"
+        body: "Download or browse the Master BOM, confirm the hardware revision, and resolve every row still flagged for review before ordering."
+        href: "/docs/manual/build/bom.html"
         ctaLabel: "Open BOM"
       - title: "Prepare fabricated parts"
         body: "Download the available CAD and production files, then inspect every printed and laser-cut part before assembly."
@@ -52,7 +52,7 @@ sections:
     title: "Firmware"
     steps:
       - title: "Order and check the boards"
-        body: "Order the circuit boards from the manufacturing files in the Hardware repository, preferably assembled. The tagged release is `biorxiv-v1`; a later main-board revision is on the `main` branch, and its boards have not been manufactured or tested."
+        body: "Order the circuit boards from the manufacturing files in the Hardware repository, preferably assembled. Release `biorxiv-v1` holds the preprint revision; the confirmed production electronics revision (`ded4b8e`, with confirmed JLCPCB settings) is on `main` and has not yet been manufactured or tested."
         href: "/docs/manual/hardware/ordering-pcbs.html"
         ctaLabel: "How to order"
       - title: "Flash every module board"
@@ -91,13 +91,13 @@ sections:
     links:
       - label: "Software — PC application and module firmware"
         href: "https://github.com/Open-BeatBox/Open-BeatBox_Software"
-        note: "AGPL-3.0. The `main` branch holds the `V0.0.rc` release candidate, for testing; not a validated release."
+        note: "AGPL-3.0-or-later. The `main` branch holds the `V0.0.rc` release candidate, for testing; not a validated release."
       - label: "Hardware — CAD and circuit boards"
         href: "https://github.com/Open-BeatBox/Open-BeatBox_Hardware"
-        note: "CERN-OHL-S-2.0. Release `biorxiv-v1`; the mechanical design is still being revised."
-      - label: "Firmware repository"
+        note: "CERN-OHL-S-2.0. Release `biorxiv-v1`; confirmed production PCBs (`ded4b8e`) on `main`; mechanical pass pending."
+      - label: "Firmware repository (pointer)"
         href: "https://github.com/Open-BeatBox/Open-BeatBox_Firmware"
-        note: "Placeholder. The firmware source is in the Software repository, under micropython/."
+        note: "Pointer only (recommended to archive). The module firmware source is in `Open-BeatBox_Software/micropython/` under AGPL-3.0-or-later."
   - type: "text"
     title: "Contributing"
     body: |

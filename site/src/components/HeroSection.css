@@ -13,6 +13,31 @@
   }
 }
 
+.hero-compact {
+  min-height: auto;
+  border: 1px solid var(--border-soft);
+  background: var(--panel-bg);
+  color: var(--text-strong);
+}
+
+.hero-compact .hero-eyebrow {
+  border-color: var(--accent-soft-border);
+  background: var(--accent-soft-bg);
+  color: var(--accent-text);
+}
+
+.hero-compact .hero-title {
+  color: var(--text-strong);
+}
+
+.hero-compact .hero-subtitle {
+  color: var(--text-muted);
+}
+
+.hero-compact .hero-grid {
+  opacity: 0.08;
+}
+
 .hero-media {
   position: absolute;
   inset: 0;

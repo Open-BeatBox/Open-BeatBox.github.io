@@ -5,7 +5,6 @@
   border: 1px solid var(--border-soft);
   background: var(--panel-bg);
   color: var(--text-main);
-  animation: section-fade 0.7s ease both;
 }
 
 .section-tight {
@@ -149,7 +148,8 @@
 }
 
 .section-eyebrow {
-  @apply text-xs uppercase tracking-[0.3em] text-cyan-200;
+  @apply text-xs font-semibold uppercase tracking-[0.22em];
+  color: var(--accent-text);
 }
 
 .card-grid {
@@ -191,11 +191,15 @@
 }
 
 .card-icon {
-  @apply inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-200/20 bg-cyan-300/10 text-lg text-cyan-100;
+  @apply inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg;
+  border: 1px solid var(--accent-soft-border);
+  background: var(--accent-soft-bg);
+  color: var(--accent-text);
 }
 
 .card-eyebrow {
-  @apply mb-1 text-xs font-semibold uppercase text-cyan-200;
+  @apply mb-1 text-xs font-semibold uppercase;
+  color: var(--accent-text);
   letter-spacing: 0;
 }
 
@@ -227,7 +231,8 @@ a.impact-card:hover {
 }
 
 .card-cta {
-  @apply mt-5 inline-flex items-center gap-2 text-sm font-semibold text-cyan-200;
+  @apply mt-5 inline-flex items-center gap-2 text-sm font-semibold;
+  color: var(--accent-text);
 }
 
 .stats-strip {
@@ -241,7 +246,8 @@ a.impact-card:hover {
 }
 
 .stat-value {
-  @apply text-2xl font-bold leading-none text-cyan-200 md:text-3xl;
+  @apply text-2xl font-bold leading-none md:text-3xl;
+  color: var(--accent-text);
 }
 
 .stat-label {
@@ -347,7 +353,8 @@ a.impact-card:hover {
 }
 
 .timeline {
-  @apply space-y-3 border-l border-white/10 pl-4;
+  @apply space-y-3 pl-4;
+  border-left: 1px solid var(--border-soft);
 }
 
 .timeline-item {
@@ -355,11 +362,15 @@ a.impact-card:hover {
 }
 
 .timeline-dot {
-  @apply absolute -left-6 top-1 h-3 w-3 rounded-full bg-blue-400;
+  @apply absolute -left-6 top-1 h-3 w-3 rounded-full;
+  background: var(--accent-cta);
 }
 
 .warning-box {
-  @apply rounded-xl border border-amber-300/30 bg-amber-300/10 p-4 text-amber-50 backdrop-blur;
+  @apply rounded-xl p-4 backdrop-blur;
+  border: 1px solid var(--warning-border);
+  background: var(--warning-bg);
+  color: var(--warning-text);
 }
 
 .ordered-steps {
@@ -448,7 +459,8 @@ a.impact-card:hover {
 }
 
 .resource-card-arrow {
-  @apply absolute right-4 top-4 text-cyan-200;
+  @apply absolute right-4 top-4 font-semibold;
+  color: var(--accent-text);
 }
 
 .link {
@@ -540,7 +552,9 @@ a.impact-card:hover {
 }
 
 .icon-badge {
-  @apply mb-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-cyan-400/20 text-lg text-cyan-100;
+  @apply mb-3 inline-flex h-10 w-10 items-center justify-center rounded-full text-lg;
+  background: var(--accent-soft-bg);
+  color: var(--accent-text);
 }
 
 .tech-grid {

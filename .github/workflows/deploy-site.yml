@@ -56,8 +56,13 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r docs/requirements.txt
 
-      - name: Build Sphinx manual
-        run: python -m sphinx -b html -d docs/_build/doctrees docs/source site/public/docs/manual
+      - name: Build Sphinx manual cleanly
+        run: |
+          rm -rf site/public/docs/manual
+          python -m sphinx -b html -d docs/_build/doctrees docs/source site/public/docs/manual
+
+      - name: Generate interactive assembly tutorial from manual sources
+        run: python docs/tools/build_interactive_tutorial.py --out site/public/docs/beatbox-assembly-tutorial.html
 
       - name: Build static site
         env:

@@ -15,16 +15,22 @@ openGraph:
   type: "website"
   locale: "en_US"
 logo: "/images/beatbox-logo.png"
-brandColor: "#2563EB"
+brandColor: "#0891b2"
 secondaryColor: "#0F172A"
 extraNavItems:
-  - title: "Documentation"
-    href: "/docs/manual/"
+  - title: "Build"
+    href: "/docs/manual/build/"
     navOrder: 1
-  - title: "Gallery"
-    href: "/gallery"
+  - title: "Manual"
+    href: "/docs/manual/"
     navOrder: 2
-  - title: "Community"
-    href: "/community"
+  - title: "Software"
+    href: "/docs/manual/software/"
     navOrder: 3
+  - title: "Gallery"
+    href: "/gallery/"
+    navOrder: 4
+  - title: "Community & Cite"
+    href: "/community/"
+    navOrder: 5
 ---
