@@ -1,0 +1,2198 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Safety notes" href="safety.html"><link rel="prev" title="Master bill of materials" href="bom.html">
+        <link rel="prefetch" href="../_static/beatbox-logo.png" as="image">
+        <link rel="prefetch" href="../_static/beatbox-logo-dark.png" as="image">
+
+    <link rel="shortcut icon" href="../_static/favicon.png"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+        <title>How many boards and parts for 4, 8 or 12 boxes - Open-BEATBox Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=6c58ef8a" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --color-brand-primary: #0891b2;
+  --color-brand-content: #0e7490;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #67e8f9;
+  --color-brand-content: #67e8f9;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #67e8f9;
+  --color-brand-content: #67e8f9;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+<div class="announcement">
+  <aside class="announcement-content">
+     <a href="/" style="color:inherit;font-weight:600;text-decoration:none;">← Open-BEATBox Project Website</a> &nbsp;·&nbsp; <a href="/docs/beatbox-assembly-tutorial.html" style="color:inherit;text-decoration:underline;">Interactive Assembly Checklist</a> &nbsp;·&nbsp; <a href="https://github.com/Open-BeatBox" style="color:inherit;text-decoration:underline;">GitHub</a> 
+  </aside>
+</div>
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">Open-BEATBox Documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../_static/beatbox-logo.png" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../_static/beatbox-logo-dark.png" alt="Dark Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">Open-BEATBox Documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Understand</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">What is Open-BEATBox?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../how-it-works.html">How it works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Build</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">Build your own Open-BEATBox</a><input aria-label="Toggle navigation of Build your own Open-BEATBox" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="assembly.html">Assembly tutorials</a><input aria-label="Toggle navigation of Assembly tutorials" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="assembly-tutorials/tutorials_index.html">Open-BEATBox Assembly Tutorials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="assembly-tutorials/conventions.html">Documentation and file conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="assembly-tutorials/modules/mod-frm-assembly.html">Assemble frame structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="assembly-tutorials/modules/mod-frm-assembly.html#enclosure-assembly-instructions">Enclosure Assembly Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="assembly-tutorials/modules/mod-bmt-assembly.html">Water Bottle Mount Assembly Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="assembly-tutorials/modules/mod-fdr-assembly.html">Feeder Module Assembly Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="assembly-tutorials/modules/mod-lgt-assembly.html">Light Ring Module Assembly Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="assembly-tutorials/modules/mod-pbg-assembly.html">Photobeam Gate Assembly Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="assembly-tutorials/modules/mod-scr-assembly.html">Screen Module Assembly Instructions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="bom.html">Master bill of materials</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">How many boards and parts for 4, 8 or 12 boxes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="safety.html">Safety notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fabrication.html">Fabrication</a></li>
+<li class="toctree-l2"><a class="reference internal" href="video-tutorials.html">Video tutorials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="first-power-up.html">First power-up and test</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../hardware/index.html">Hardware</a><input aria-label="Toggle navigation of Hardware" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../hardware/modules.html">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardware/pcbs.html">Circuit boards (PCBs)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardware/mechanical.html">Mechanical files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardware/ordering-pcbs.html">How to order PCBs for your first BEATBox V3</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardware/flashing-cards.html">Flashing the module boards</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Run and develop</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../software/index.html">Software</a><input aria-label="Toggle navigation of Software" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../software/install.html">Installing the PC application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../software/pc-app.html">Using the PC application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../software/stages.html">Training stages S1–S4</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../software/configuration.html">Configuring experiments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../software/data-output.html">Data output</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../software/firmware/index.html">Firmware</a><input aria-label="Toggle navigation of Firmware" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../software/firmware/architecture.html">Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../software/firmware/deploy.html">Deploying the firmware</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../software/firmware/cli.html">Validation command-line tool</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../software/firmware/can-intermodule-protocol.html">Inter-module CAN protocol</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../software/development.html">Developing the software</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../protocols/index.html">Protocols</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help and project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../project/index.html">Project</a><input aria-label="Toggle navigation of Project" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../project/repositories.html">Repositories and licences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../project/status.html">Status and open points</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing.html">Contributing</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/Open-BeatBox/Open-BeatBox_Documentation/blob/main/source/build/quantities.md?plain=true" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/Open-BeatBox/Open-BeatBox_Documentation/edit/main/source/build/quantities.md" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="how-many-boards-and-parts-for-4-8-or-12-boxes">
+<h1>How many boards and parts for 4, 8 or 12 boxes<a class="headerlink" href="#how-many-boards-and-parts-for-4-8-or-12-boxes" title="Link to this heading">¶</a></h1>
+<p>This page multiplies what one box needs: the circuit boards, the electronic components on them, and the rows of the Master BOM. Use it to prepare an order for several boxes.</p>
+<div class="warning admonition">
+<p class="admonition-title">Read this before you order</p>
+<ul class="simple">
+<li><p><strong>The numbers are exact multiples.</strong> They contain <strong>no spares</strong>. Decide your own margin for parts that break, get lost or fail.</p></li>
+<li><p><strong>Minimum order quantities are not included.</strong> A PCB service may impose a minimum number of boards per design, and its own rules for spare components. These are not confirmed yet for this project, so they are not in the tables (<a class="reference internal" href="../hardware/ordering-pcbs.html"><span class="doc">How to order PCBs for your first BEATBox V3</span></a>).</p></li>
+<li><p><strong>The final boards have not been manufactured yet</strong>, and the mechanical parts are not final (<a class="reference internal" href="../hardware/pcbs.html#pcbs-status"><span class="std std-ref">Status of the board files (22 December 2026)</span></a>). An order made today is a first production run.</p></li>
+<li><p><strong>The Master BOM is still under review.</strong> Some of its rows cannot be multiplied, and it has no row for the main-module board or the nosepoke board (<a class="reference internal" href="bom.html"><span class="doc">Master bill of materials</span></a>). Those rows are listed below, not guessed.</p></li>
+<li><p>The nosepoke board is counted (one per box) because it is one of the eight designs, but the standard V3 tutorials do not build a nosepoke module. Leave it out if you do not use one.</p></li>
+</ul>
+</div>
+<section id="what-the-tables-are-made-from">
+<h2>What the tables are made from<a class="headerlink" href="#what-the-tables-are-made-from" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Table</p></th>
+<th class="head"><p>Made from</p></th>
+<th class="head"><p>Version of the source</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Boards</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">boards_per_box.csv</span></code>, written from the table in <a class="reference internal" href="../hardware/pcbs.html"><span class="doc">Circuit boards (PCBs)</span></a></p></td>
+<td><p>The designers’ README of the electronics</p></td>
+</tr>
+<tr class="row-odd"><td><p>Electronic components</p></td>
+<td><p>Each board’s <code class="docutils literal notranslate"><span class="pre">production/bom.csv</span></code></p></td>
+<td><p>The production revision confirmed by the designers, commit <code class="docutils literal notranslate"><span class="pre">ded4b8e</span></code> (18 December 2026, confirmed 21 December 2026). Unmodified copies are kept with the manual; their Git blob identifiers are recorded and checked</p></td>
+</tr>
+<tr class="row-even"><td><p>Master BOM rows</p></td>
+<td><p><a class="reference download internal" download="" href="../_downloads/fe57d30f470032db4a5380b42fe7102f/BOM.csv"><code class="xref download docutils literal notranslate"><span class="pre">BOM.csv</span></code></a></p></td>
+<td><p>The file in this manual (<a class="reference internal" href="bom.html"><span class="doc">Master bill of materials</span></a>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The tables are produced by a small script, <code class="docutils literal notranslate"><span class="pre">tools/quantity_planner.py</span></code>, in the Documentation repository. Nothing is typed by hand, and a quantity that is not a whole number is listed rather than interpreted. In short:</p>
+<ul class="simple">
+<li><p><strong>14</strong> boards per box, of 8 designs.</p></li>
+<li><p><strong>88</strong> distinct electronic components across the 8 board BOMs: 47 identified by an LCSC part number and 41 by value and footprint only.</p></li>
+<li><p><strong>748</strong> component placements per box.</p></li>
+<li><p>Master BOM: 52 rows multiplied, 3 rows listed without multiplying, 29 empty rows ignored.</p></li>
+</ul>
+</section>
+<section id="calculator">
+<h2>Calculator<a class="headerlink" href="#calculator" title="Link to this heading">¶</a></h2>
+<p>Type a number of boxes. The page computes the totals in your browser; nothing is sent anywhere.</p>
+<div class="bb-calculator">
+<p><label for="bb-n"><strong>Number of boxes:</strong></label>
+<input id="bb-n" type="number" min="1" max="999" step="1" value="4" style="width:6em">
+<span id="bb-n-msg"></span></p>
+<p><strong>Boards to order</strong> (exact multiples, no spares)</p>
+<table class="docutils"><thead><tr><th>Board</th><th>Per box</th><th>Total</th></tr></thead>
+<tbody id="bb-boards"></tbody></table>
+<p id="bb-totals"></p>
+<details><summary>Electronic components of the assembled boards, for this number of boxes</summary>
+<table class="docutils"><thead><tr><th>LCSC part number</th><th>Value</th><th>Footprint</th><th>Total</th></tr></thead>
+<tbody id="bb-components"></tbody></table></details>
+<details><summary>Master BOM rows with a numeric quantity, for this number of boxes</summary>
+<table class="docutils"><thead><tr><th>Item ID</th><th>Description</th><th>Total</th><th>Remark</th></tr></thead>
+<tbody id="bb-master"></tbody></table></details>
+<noscript><p>The calculator needs JavaScript. The tables below give the same numbers for 1, 4, 8 and 12 boxes.</p></noscript>
+<script type="application/json" id="bb-planner-data">{"boards":[{"board":"BB_RPI_shield_V1","module":"Main","per_box":1},{"board":"BB_feeder_main_V1","module":"Feeder","per_box":1},{"board":"BB_feeder_IRBarrier_V1","module":"Feeder","per_box":1},{"board":"BB_lighting_V1","module":"Lighting","per_box":1},{"board":"BB_screen_main_V1","module":"Screens","per_box":2},{"board":"BB_IR_light_curtain_V2_38k","module":"Screens and tunnel","per_box":6},{"board":"BB_tunnel_V1","module":"Tunnel","per_box":1},{"board":"BB_nosepoke_V1","module":"Nosepoke","per_box":1}],"components":[{"lcsc":"C2040","value":"RP2040","footprint":"QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm","per_box":7},{"lcsc":"C38437","value":"A4988","footprint":"QFN-28-1EP_5x5mm_P0.5mm_EP3.1x3.1mm","per_box":1},{"lcsc":"C70381","value":"S8411R-45R","footprint":"Harwin-S8411-45R","per_box":1},{"lcsc":"C75752","value":"Conn-DB9_D09P24A4PA00LF","footprint":"Conn_DB9_D09P24A4PA00LF","per_box":1},{"lcsc":"C78439","value":"UDD32C03L01","footprint":"D_SOD-323","per_box":5},{"lcsc":"C88419","value":"MIC5504-3.3YM5","footprint":"SOT-23-5","per_box":13},{"lcsc":"C91145","value":"TF-01A","footprint":"microSD_TF-01A","per_box":1},{"lcsc":"C97521","value":"W25Q128JVS","footprint":"SOIC-8_W25Q128JV","per_box":7},{"lcsc":"C128609","value":"MMBZ27VCLT1G","footprint":"SOT-23","per_box":14},{"lcsc":"C132158","value":"FT234XD","footprint":"WDFN-12-1EP_3x3mm_P0.45mm_EP1.7x2.5mm","per_box":1},{"lcsc":"C141882","value":"Conn-DB9_D09S33E4PA00LF","footprint":"Conn_DB9_D09S33E4PA00LF","per_box":6},{"lcsc":"C160404","value":"SH_SM04B-SRSS-TB","footprint":"Conn_JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal","per_box":1},{"lcsc":"C161598","value":"53048-0610","footprint":"Molex_PicoBlade_53048-0610_1x06_P1.25mm_Horizontal","per_box":8},{"lcsc":"C168855","value":"74LVC1T45","footprint":"SOT-363_SC-70-6","per_box":2},{"lcsc":"C183530","value":"Conn-DB9_D09S24A4PA00LF","footprint":"Conn_DB9_D09S24A4PA00LF","per_box":1},{"lcsc":"C184944","value":"MCP25625-E/SS","footprint":"SSOP-28_5.3x10.2mm_P0.65mm","per_box":7},{"lcsc":"C233383","value":"TVS_ESD5Z12T1G","footprint":"D_SOD-523","per_box":4},{"lcsc":"C343989","value":"TVS_ESD5Z5.0T1G","footprint":"D_SOD-523","per_box":18},{"lcsc":"C393939","value":"Conn_USB-C_USB4105-GF-A","footprint":"Conn_USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal","per_box":8},{"lcsc":"C426704","value":"74LVC1G06GW,125","footprint":"SOT-353_SC-70-5","per_box":24},{"lcsc":"C440450","value":"LED_TJ-S2835UG5W8TLC2R-A5","footprint":"LED_PLCC_2835_TOGIALED","per_box":4},{"lcsc":"C475394","value":"LED_67-21S/KK7C-H507034Z15/DT(GC)","footprint":"LED_PLCC_2835_Everlight","per_box":3},{"lcsc":"C494839","value":"EEE-FN1V680UP","footprint":"EEE-FN1V680UP","per_box":1},{"lcsc":"C505275","value":"Conn_Picoblade_Molex_53048-0310","footprint":"Conn_Molex_PicoBlade_53048-0310_1x03_P1.25mm_Horizontal","per_box":11},{"lcsc":"C722469","value":"DS3231S","footprint":"SOIC-16W_7.5x10.3mm_P1.27mm","per_box":1},{"lcsc":"C919627","value":"GP1A57HRJ00F","footprint":"SHARP-GP1A57HRJ00F","per_box":1},{"lcsc":"C962573","value":"VSMY3940X01-GS08","footprint":"LED_Vishay_PLCC-2","per_box":7},{"lcsc":"C1870467","value":"CSTNE16M0VH3L000R0","footprint":"Resonator_SMD_Murata_CSTxExxV-3Pin_3.0x1.1mm","per_box":7},{"lcsc":"C2070789","value":"ST1S41PHR","footprint":"TI_SO-PowerPAD-8","per_box":1},{"lcsc":"C2653003","value":"CD74HC4024PWR","footprint":"TSSOP-14_4.4x5mm_P0.65mm","per_box":6},{"lcsc":"C2678554","value":"PCA9955B","footprint":"NXP_HTSSOP-28-1EP_4.4x9.7mm_P0.65mm_EP2.2x3.4mm","per_box":1},{"lcsc":"C2757925","value":"Conn_Screw_Terminal_04_P3.5","footprint":"Conn_DB125-3.5-4P-GN-S","per_box":1},{"lcsc":"C2837587","value":"Conn_BNC_KH-BNC50-3511","footprint":"KH-BNC50-3511","per_box":2},{"lcsc":"C2869734","value":"LM66100DCK","footprint":"SOT-363_SC-70-6","per_box":4},{"lcsc":"C3742816","value":"TSSP6038","footprint":"Vishay-panhead","per_box":24},{"lcsc":"C5252984","value":"LED_150060GS75000","footprint":"0603","per_box":8},{"lcsc":"C5342047","value":"Ind_XAL5030-332MEC","footprint":"L_coilcraft_XAL50XX","per_box":1},{"lcsc":"C5441017","value":"Barrel_Jack_Switch","footprint":"Conn_BarrelJack_Wurth_694106301002","per_box":1},{"lcsc":"C6784997","value":"LED_150060YS75000","footprint":"0603","per_box":7},{"lcsc":"C7470733","value":"DY-IRS3216176-3T-09","footprint":"1206","per_box":24},{"lcsc":"C7499336","value":"M20-7822046","footprint":"Placeholder","per_box":4},{"lcsc":"C18078070","value":"SW_TL3305AF160QG","footprint":"SW_Push_TL3305","per_box":21},{"lcsc":"C19077344","value":"Conn-DB9_D09P33E4PA00LF","footprint":"Conn_DB9_D09P33E4PA00LF","per_box":6},{"lcsc":"C20345394","value":"TVS_ESD321DYAR","footprint":"D_SOD-523","per_box":4},{"lcsc":"C20625731","value":"Crystal_ABM8-272-T3","footprint":"Crystal_SMD_Abracon_ABM8","per_box":7},{"lcsc":"C22440024","value":"TVS_ESD5Z3.3T5G","footprint":"D_SOD-523","per_box":8},{"lcsc":"C41361375","value":"SX3M4.9152A10F20TNN","footprint":"Crystal_SMD_3225-4Pin_3.2x2.5mm","per_box":6},{"lcsc":"","value":"0R","footprint":"0603","per_box":4},{"lcsc":"","value":"1.05k","footprint":"0603","per_box":1},{"lcsc":"","value":"1.6k","footprint":"0603","per_box":2},{"lcsc":"","value":"100k","footprint":"0603","per_box":34},{"lcsc":"","value":"100kR","footprint":"0603","per_box":1},{"lcsc":"","value":"100nF","footprint":"0603","per_box":136},{"lcsc":"","value":"10k","footprint":"0603","per_box":59},{"lcsc":"","value":"10kR","footprint":"0603","per_box":5},{"lcsc":"","value":"10uF 25V","footprint":"1210","per_box":1},{"lcsc":"","value":"10µF","footprint":"0603","per_box":11},{"lcsc":"","value":"10µF 25V","footprint":"0603","per_box":1},{"lcsc":"","value":"115k","footprint":"0603","per_box":1},{"lcsc":"","value":"150k","footprint":"0603","per_box":1},{"lcsc":"","value":"15pF","footprint":"0603","per_box":14},{"lcsc":"","value":"1k","footprint":"0603","per_box":15},{"lcsc":"","value":"1uF","footprint":"0603","per_box":8},{"lcsc":"","value":"1uF 25V","footprint":"0603","per_box":1},{"lcsc":"","value":"1µF","footprint":"0603","per_box":27},{"lcsc":"","value":"2.2uF","footprint":"0603","per_box":2},{"lcsc":"","value":"20k","footprint":"0603","per_box":12},{"lcsc":"","value":"220nF","footprint":"0603","per_box":2},{"lcsc":"","value":"22k","footprint":"0603","per_box":1},{"lcsc":"","value":"22uF","footprint":"1210","per_box":1},{"lcsc":"","value":"27R","footprint":"0603","per_box":16},{"lcsc":"","value":"300R","footprint":"0603","per_box":2},{"lcsc":"","value":"30k","footprint":"0603","per_box":3},{"lcsc":"","value":"33k","footprint":"0603","per_box":1},{"lcsc":"","value":"4.7nF","footprint":"0603","per_box":2},{"lcsc":"","value":"4.7µF 16V","footprint":"1206","per_box":1},{"lcsc":"","value":"470R","footprint":"0603","per_box":15},{"lcsc":"","value":"47pF","footprint":"0603","per_box":16},{"lcsc":"","value":"5.1k","footprint":"0603","per_box":16},{"lcsc":"","value":"56k","footprint":"0603","per_box":1},{"lcsc":"","value":"5k","footprint":"0603","per_box":1},{"lcsc":"","value":"60.4R","footprint":"0603","per_box":4},{"lcsc":"","value":"68mR","footprint":"0603","per_box":2},{"lcsc":"","value":"91k","footprint":"0603","per_box":1},{"lcsc":"","value":"Conn_Picoblade_Molex_53047-0310","footprint":"Conn_Molex_PicoBlade_53048-0310_1x03_P1.25mm_Horizontal","per_box":1},{"lcsc":"","value":"GP1A57HRJ00F","footprint":"SHARP-GP1A57HRJ00F","per_box":1},{"lcsc":"","value":"TestPoint","footprint":"TestPoint_Pad_D1.0mm","per_box":18},{"lcsc":"","value":"TestPoint","footprint":"TestPoint_THTPad_D2.0mm_Drill1.0mm","per_box":6}],"master_bom":[{"item_id":"PRT-ENC-001","description":"enclosure base plate","per_box":1,"remark":""},{"item_id":"PRT-ENC-002","description":"enclosure support pillar","per_box":4,"remark":""},{"item_id":"PRT-ENC-003","description":"feeder wall panel, layer 1","per_box":1,"remark":""},{"item_id":"PRT-ENC-004","description":"feeder wall panel, layer 2","per_box":1,"remark":""},{"item_id":"PRT-ENC-005","description":"screen wall panel, layer 1","per_box":1,"remark":""},{"item_id":"PRT-ENC-006","description":"screen wall panel, layer 2","per_box":1,"remark":""},{"item_id":"PRT-ENC-007","description":"master-module wall panel, layer 1","per_box":1,"remark":""},{"item_id":"PRT-ENC-008","description":"master-module wall panel, layer 2","per_box":1,"remark":""},{"item_id":"PRT-ENC-009","description":"door wall panel, layer 1","per_box":1,"remark":""},{"item_id":"PRT-ENC-010","description":"door wall panel, layer 2","per_box":1,"remark":""},{"item_id":"PRT-ENC-011","description":"enclosure door panel","per_box":1,"remark":""},{"item_id":"PRT-ENC-012","description":"door locking element","per_box":1,"remark":""},{"item_id":"PRT-ENC-013","description":"enclosure door button","per_box":1,"remark":""},{"item_id":"PRT-ENC-014","description":"clear enclosure top panel","per_box":1,"remark":""},{"item_id":"FST-NUT-M5-HEX","description":"M5 hex nut","per_box":8,"remark":""},{"item_id":"FST-M5X50","description":"M5 × 50 mm socket-head cap screw","per_box":12,"remark":""},{"item_id":"FST-M3X8","description":"M3 × 8 mm hex-socket button screw","per_box":16,"remark":"identifier used on more than one row"},{"item_id":"FST-M3X10","description":"M3 × 10 mm Hex Socket Countersunk Screw","per_box":2,"remark":"identifier used on more than one row"},{"item_id":"CMP-ENC-BIN","description":"removable plastic bin","per_box":1,"remark":""},{"item_id":"FST-HIN","description":"door hinge","per_box":2,"remark":""},{"item_id":"PRT-FDR-001","description":"feeder main base","per_box":1,"remark":""},{"item_id":"PRT-FDR-002","description":"feeder front part","per_box":1,"remark":""},{"item_id":"PRT-FDR-003","description":"feeder back cover","per_box":1,"remark":""},{"item_id":"PRT-FDR-004","description":"feeder rotor","per_box":1,"remark":""},{"item_id":"PCB-FDR-001","description":"main feeder PCB","per_box":1,"remark":""},{"item_id":"PCB-FDR-002","description":"feeder IR barrier PCB","per_box":1,"remark":""},{"item_id":"CMP-FDR-MOT","description":"stepper motor","per_box":1,"remark":""},{"item_id":"CBL-PICO-3P-150MM","description":"3-pos receptacle-to-receptacle, 1.25mm pitch, 28 AWG, 150mm.","per_box":1,"remark":""},{"item_id":"PRT-LGT-001","description":"light ring base","per_box":1,"remark":""},{"item_id":"PRT-LGT-002","description":"light ring cap","per_box":1,"remark":""},{"item_id":"PRT-LGT-003","description":"light diffuser / cover","per_box":1,"remark":""},{"item_id":"PCB-LGT-001","description":"light ring PCB","per_box":1,"remark":""},{"item_id":"PRT-PBG-001","description":"Custom 3D-printed photobeam passage","per_box":1,"remark":""},{"item_id":"PRT-PBG-002","description":"Custom laser-cut passage back cover","per_box":2,"remark":""},{"item_id":"PCB-PBG-001","description":"Custom PCB - Beam gate controller","per_box":1,"remark":""},{"item_id":"PCB-PBG-002","description":"Custom PCB - IR beam-break array","per_box":2,"remark":"identifier used on more than one row"},{"item_id":"PCB-PBG-002","description":"Molex PicoBlade cable assembly, 6-pos receptacle-to-receptacle, 1.25mm pitch, 28 AWG, 600mm.","per_box":4,"remark":"identifier used on more than one row"},{"item_id":"PRT-SCR-001","description":"display frame","per_box":1,"remark":"tutorial parts tables add up to 2"},{"item_id":"PRT-SCR-002","description":"display back cover","per_box":1,"remark":"tutorial parts tables add up to 2"},{"item_id":"PCB-SCR-001","description":"custom main screen PCB","per_box":1,"remark":"tutorial parts tables add up to 2"},{"item_id":"PCB-SCR-002","description":"IR circuit board","per_box":2,"remark":"tutorial parts tables add up to 4"},{"item_id":"CMP-SCR-TFT-2.8","description":"TFT LCD with touchscreen breakout board","per_box":1,"remark":"tutorial parts tables add up to 2"},{"item_id":"CBL-PICO-3P-50MM","description":"Molex PicoBlade cable assembly, 3-circuit, double-ended, 50mm length.","per_box":2,"remark":"tutorial parts tables add up to 4"},{"item_id":"PRT-BMT-001","description":"Custom 3D-printed bracket that mounts directly to the exterior wall to secure the water bottle.","per_box":1,"remark":""},{"item_id":"TOL-HEXKEY-4MM","description":"4 mm hex key","per_box":1,"remark":""},{"item_id":"TBC-HEXKEY-2.5MM","description":"2.5 mm hex key","per_box":1,"remark":""},{"item_id":"TOL-FORC-","description":"Precision stainless steel tweezers, serrated tips, 150mm length.","per_box":1,"remark":""},{"item_id":"FST-M3X6","description":"A2 stainless steel button-head socket screw, M3 x 6mm, hex drive.","per_box":39,"remark":""},{"item_id":"FST-M3X8","description":"M3x8 mm hex socket button screw","per_box":17,"remark":"identifier used on more than one row"},{"item_id":"FST-M3X10","description":"M3x10 mm hex socket button screw","per_box":4,"remark":"identifier used on more than one row"},{"item_id":"FST-NUT-M3-HEX","description":"M3 hex nut","per_box":42,"remark":"tutorial parts tables add up to 30"},{"item_id":"FST-INS-M3-BRASS","description":"M3 brass threaded insert for plastics, tapered, flush install.","per_box":100,"remark":"tutorial parts tables add up to 65"}]}</script>
+<script>
+(function () {
+  var data = JSON.parse(document.getElementById('bb-planner-data').textContent);
+  var input = document.getElementById('bb-n');
+  function fill(id, rows) {
+    var body = document.getElementById(id);
+    while (body.firstChild) { body.removeChild(body.firstChild); }
+    rows.forEach(function (cells) {
+      var tr = document.createElement('tr');
+      cells.forEach(function (text) {
+        var td = document.createElement('td');
+        td.textContent = text;
+        tr.appendChild(td);
+      });
+      body.appendChild(tr);
+    });
+  }
+  function update() {
+    var n = parseInt(input.value, 10);
+    var msg = document.getElementById('bb-n-msg');
+    if (!(n >= 1 && n <= 999)) { msg.textContent = 'Enter a whole number from 1 to 999.'; return; }
+    msg.textContent = '';
+    var boards = 0;
+    fill('bb-boards', data.boards.map(function (b) {
+      boards += b.per_box * n;
+      return [b.board, b.per_box, b.per_box * n];
+    }));
+    document.getElementById('bb-totals').textContent =
+      boards + ' boards in total for ' + n + (n === 1 ? ' box.' : ' boxes.');
+    fill('bb-components', data.components.map(function (c) {
+      return [c.lcsc || '(none)', c.value, c.footprint, c.per_box * n];
+    }));
+    fill('bb-master', data.master_bom.map(function (m) {
+      return [m.item_id, m.description, m.per_box * n, m.remark];
+    }));
+  }
+  input.addEventListener('input', update);
+  update();
+}());
+</script>
+</div>
+</section>
+<section id="boards-to-order">
+<h2>Boards to order<a class="headerlink" href="#boards-to-order" title="Link to this heading">¶</a></h2>
+<p>One box uses 14 boards of eight designs.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Board</p></th>
+<th class="head"><p>Module</p></th>
+<th class="head text-right"><p>1 box</p></th>
+<th class="head text-right"><p>4 boxes</p></th>
+<th class="head text-right"><p>8 boxes</p></th>
+<th class="head text-right"><p>12 boxes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BB_RPI_shield_V1</span></code></p></td>
+<td><p>Main</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BB_feeder_main_V1</span></code></p></td>
+<td><p>Feeder</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BB_feeder_IRBarrier_V1</span></code></p></td>
+<td><p>Feeder</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BB_lighting_V1</span></code></p></td>
+<td><p>Lighting</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BB_screen_main_V1</span></code></p></td>
+<td><p>Screens</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>16</p></td>
+<td class="text-right"><p>24</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BB_IR_light_curtain_V2_38k</span></code></p></td>
+<td><p>Screens and tunnel</p></td>
+<td class="text-right"><p>6</p></td>
+<td class="text-right"><p>24</p></td>
+<td class="text-right"><p>48</p></td>
+<td class="text-right"><p>72</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BB_tunnel_V1</span></code></p></td>
+<td><p>Tunnel</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BB_nosepoke_V1</span></code></p></td>
+<td><p>Nosepoke</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Total</strong></p></td>
+<td><p></p></td>
+<td class="text-right"><p>14</p></td>
+<td class="text-right"><p>56</p></td>
+<td class="text-right"><p>112</p></td>
+<td class="text-right"><p>168</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Download: <a class="reference download internal" download="" href="../_downloads/e0c4180af152610c8b2323b011bc7529/boards_to_order.csv"><code class="xref download docutils literal notranslate"><span class="pre">boards_to_order.csv</span></code></a> · <a class="reference download internal" download="" href="../_downloads/b87ac817434013d8d585b68fa697f05d/boards_per_box.csv"><code class="xref download docutils literal notranslate"><span class="pre">boards_per_box.csv</span> <span class="pre">(the</span> <span class="pre">input)</span></code></a></p>
+<p>If you order <strong>assembled</strong> boards, the components of the next section come with them and you do not buy them separately. The section then tells you how many of each part the assembly consumes, which is what you need to check stock and price.</p>
+</section>
+<section id="electronic-components-on-the-boards">
+<h2>Electronic components on the boards<a class="headerlink" href="#electronic-components-on-the-boards" title="Link to this heading">¶</a></h2>
+<p>This is the consolidated list of every component in the eight <code class="docutils literal notranslate"><span class="pre">bom.csv</span></code> files, multiplied by the number of boards per box and by the number of boxes.</p>
+<p><strong>How rows are grouped.</strong> A component that has an LCSC part number (the letter C followed by digits) is grouped by that number across boards. A component without one is grouped by its value and footprint. The two kinds are never merged, even when they are visibly the same part: in commit <code class="docutils literal notranslate"><span class="pre">ded4b8e</span></code>, seven of the eight boards list LCSC numbers for every named component, while <code class="docutils literal notranslate"><span class="pre">BB_feeder_IRBarrier_V1</span></code> still lists manufacturer references (<code class="docutils literal notranslate"><span class="pre">53048-0310</span></code> and <code class="docutils literal notranslate"><span class="pre">GP1A57HRJ00F</span></code>) instead of LCSC numbers, so those two parts appear on separate rows from the other boards. The <em>Remark</em> column says so each time. Add such rows together yourself once you have checked that they are the same part. For standard 0603 passives without an LCSC code, the designers confirmed free choice of matching 0603 parts in JLCPCB’s library (<a class="reference internal" href="../hardware/ordering-pcbs.html"><span class="doc">How to order PCBs for your first BEATBox V3</span></a>).</p>
+<p>Values are kept exactly as written in the files: <code class="docutils literal notranslate"><span class="pre">1µF</span></code> and <code class="docutils literal notranslate"><span class="pre">1uF</span></code>, or <code class="docutils literal notranslate"><span class="pre">10k</span></code> and <code class="docutils literal notranslate"><span class="pre">10kR</span></code>, stay on separate rows.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 sd-fade-in">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Show the component table</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>LCSC part number</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Footprint</p></th>
+<th class="head"><p>Boards (quantity on one board)</p></th>
+<th class="head text-right"><p>1 box</p></th>
+<th class="head text-right"><p>4 boxes</p></th>
+<th class="head text-right"><p>8 boxes</p></th>
+<th class="head text-right"><p>12 boxes</p></th>
+<th class="head"><p>Remark</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>C2040</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RP2040</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x1; BB_feeder_main_V1 x1; BB_lighting_V1 x1; BB_screen_main_V1 x1; BB_tunnel_V1 x1; BB_nosepoke_V1 x1</p></td>
+<td class="text-right"><p>7</p></td>
+<td class="text-right"><p>28</p></td>
+<td class="text-right"><p>56</p></td>
+<td class="text-right"><p>84</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>C38437</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">A4988</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">QFN-28-1EP_5x5mm_P0.5mm_EP3.1x3.1mm</span></code></p></td>
+<td><p>BB_feeder_main_V1 x1</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>C70381</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">S8411R-45R</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Harwin-S8411-45R</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x1</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>C75752</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Conn-DB9_D09P24A4PA00LF</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Conn_DB9_D09P24A4PA00LF</span></code></p></td>
+<td><p>BB_lighting_V1 x1</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>C78439</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">UDD32C03L01</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">D_SOD-323</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x5</p></td>
+<td class="text-right"><p>5</p></td>
+<td class="text-right"><p>20</p></td>
+<td class="text-right"><p>40</p></td>
+<td class="text-right"><p>60</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>C88419</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MIC5504-3.3YM5</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SOT-23-5</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x1; BB_feeder_main_V1 x1; BB_lighting_V1 x1; BB_screen_main_V1 x1; BB_IR_light_curtain_V2_38k x1; BB_tunnel_V1 x1; BB_nosepoke_V1 x1</p></td>
+<td class="text-right"><p>13</p></td>
+<td class="text-right"><p>52</p></td>
+<td class="text-right"><p>104</p></td>
+<td class="text-right"><p>156</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>C91145</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TF-01A</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">microSD_TF-01A</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x1</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>C97521</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">W25Q128JVS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SOIC-8_W25Q128JV</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x1; BB_feeder_main_V1 x1; BB_lighting_V1 x1; BB_screen_main_V1 x1; BB_tunnel_V1 x1; BB_nosepoke_V1 x1</p></td>
+<td class="text-right"><p>7</p></td>
+<td class="text-right"><p>28</p></td>
+<td class="text-right"><p>56</p></td>
+<td class="text-right"><p>84</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>C128609</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MMBZ27VCLT1G</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SOT-23</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x2; BB_feeder_main_V1 x2; BB_lighting_V1 x2; BB_screen_main_V1 x2; BB_tunnel_V1 x2; BB_nosepoke_V1 x2</p></td>
+<td class="text-right"><p>14</p></td>
+<td class="text-right"><p>56</p></td>
+<td class="text-right"><p>112</p></td>
+<td class="text-right"><p>168</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>C132158</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FT234XD</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">WDFN-12-1EP_3x3mm_P0.45mm_EP1.7x2.5mm</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x1</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>C141882</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Conn-DB9_D09S33E4PA00LF</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Conn_DB9_D09S33E4PA00LF</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x1; BB_feeder_main_V1 x1; BB_screen_main_V1 x1; BB_tunnel_V1 x1; BB_nosepoke_V1 x1</p></td>
+<td class="text-right"><p>6</p></td>
+<td class="text-right"><p>24</p></td>
+<td class="text-right"><p>48</p></td>
+<td class="text-right"><p>72</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>C160404</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SH_SM04B-SRSS-TB</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Conn_JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal</span></code></p></td>
+<td><p>BB_tunnel_V1 x1</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>C161598</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">53048-0610</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Molex_PicoBlade_53048-0610_1x06_P1.25mm_Horizontal</span></code></p></td>
+<td><p>BB_IR_light_curtain_V2_38k x1; BB_tunnel_V1 x2</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>32</p></td>
+<td class="text-right"><p>64</p></td>
+<td class="text-right"><p>96</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>C168855</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">74LVC1T45</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SOT-363_SC-70-6</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x1; BB_feeder_main_V1 x1</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>16</p></td>
+<td class="text-right"><p>24</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>C183530</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Conn-DB9_D09S24A4PA00LF</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Conn_DB9_D09S24A4PA00LF</span></code></p></td>
+<td><p>BB_lighting_V1 x1</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>C184944</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MCP25625-E/SS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SSOP-28_5.3x10.2mm_P0.65mm</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x1; BB_feeder_main_V1 x1; BB_lighting_V1 x1; BB_screen_main_V1 x1; BB_tunnel_V1 x1; BB_nosepoke_V1 x1</p></td>
+<td class="text-right"><p>7</p></td>
+<td class="text-right"><p>28</p></td>
+<td class="text-right"><p>56</p></td>
+<td class="text-right"><p>84</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>C233383</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TVS_ESD5Z12T1G</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">D_SOD-523</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x2; BB_feeder_main_V1 x1; BB_lighting_V1 x1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>16</p></td>
+<td class="text-right"><p>32</p></td>
+<td class="text-right"><p>48</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>C343989</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TVS_ESD5Z5.0T1G</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">D_SOD-523</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x5; BB_feeder_main_V1 x3; BB_lighting_V1 x2; BB_screen_main_V1 x2; BB_tunnel_V1 x2; BB_nosepoke_V1 x2</p></td>
+<td class="text-right"><p>18</p></td>
+<td class="text-right"><p>72</p></td>
+<td class="text-right"><p>144</p></td>
+<td class="text-right"><p>216</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>C393939</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Conn_USB-C_USB4105-GF-A</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Conn_USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x2; BB_feeder_main_V1 x1; BB_lighting_V1 x1; BB_screen_main_V1 x1; BB_tunnel_V1 x1; BB_nosepoke_V1 x1</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>32</p></td>
+<td class="text-right"><p>64</p></td>
+<td class="text-right"><p>96</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>C426704</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">74LVC1G06GW,125</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SOT-353_SC-70-5</span></code></p></td>
+<td><p>BB_IR_light_curtain_V2_38k x4</p></td>
+<td class="text-right"><p>24</p></td>
+<td class="text-right"><p>96</p></td>
+<td class="text-right"><p>192</p></td>
+<td class="text-right"><p>288</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>C440450</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LED_TJ-S2835UG5W8TLC2R-A5</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LED_PLCC_2835_TOGIALED</span></code></p></td>
+<td><p>BB_lighting_V1 x4</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>16</p></td>
+<td class="text-right"><p>32</p></td>
+<td class="text-right"><p>48</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>C475394</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LED_67-21S/KK7C-H507034Z15/DT(GC)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LED_PLCC_2835_Everlight</span></code></p></td>
+<td><p>BB_lighting_V1 x3</p></td>
+<td class="text-right"><p>3</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>24</p></td>
+<td class="text-right"><p>36</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>C494839</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">EEE-FN1V680UP</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">EEE-FN1V680UP</span></code></p></td>
+<td><p>BB_feeder_main_V1 x1</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>C505275</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Conn_Picoblade_Molex_53048-0310</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Conn_Molex_PicoBlade_53048-0310_1x03_P1.25mm_Horizontal</span></code></p></td>
+<td><p>BB_feeder_main_V1 x1; BB_screen_main_V1 x2; BB_IR_light_curtain_V2_38k x1</p></td>
+<td class="text-right"><p>11</p></td>
+<td class="text-right"><p>44</p></td>
+<td class="text-right"><p>88</p></td>
+<td class="text-right"><p>132</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>C722469</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DS3231S</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SOIC-16W_7.5x10.3mm_P1.27mm</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x1</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>C919627</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GP1A57HRJ00F</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SHARP-GP1A57HRJ00F</span></code></p></td>
+<td><p>BB_nosepoke_V1 x1</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>C962573</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VSMY3940X01-GS08</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LED_Vishay_PLCC-2</span></code></p></td>
+<td><p>BB_lighting_V1 x7</p></td>
+<td class="text-right"><p>7</p></td>
+<td class="text-right"><p>28</p></td>
+<td class="text-right"><p>56</p></td>
+<td class="text-right"><p>84</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>C1870467</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CSTNE16M0VH3L000R0</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Resonator_SMD_Murata_CSTxExxV-3Pin_3.0x1.1mm</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x1; BB_feeder_main_V1 x1; BB_lighting_V1 x1; BB_screen_main_V1 x1; BB_tunnel_V1 x1; BB_nosepoke_V1 x1</p></td>
+<td class="text-right"><p>7</p></td>
+<td class="text-right"><p>28</p></td>
+<td class="text-right"><p>56</p></td>
+<td class="text-right"><p>84</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>C2070789</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ST1S41PHR</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TI_SO-PowerPAD-8</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x1</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>C2653003</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CD74HC4024PWR</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TSSOP-14_4.4x5mm_P0.65mm</span></code></p></td>
+<td><p>BB_IR_light_curtain_V2_38k x1</p></td>
+<td class="text-right"><p>6</p></td>
+<td class="text-right"><p>24</p></td>
+<td class="text-right"><p>48</p></td>
+<td class="text-right"><p>72</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>C2678554</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PCA9955B</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NXP_HTSSOP-28-1EP_4.4x9.7mm_P0.65mm_EP2.2x3.4mm</span></code></p></td>
+<td><p>BB_lighting_V1 x1</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>C2757925</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Conn_Screw_Terminal_04_P3.5</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Conn_DB125-3.5-4P-GN-S</span></code></p></td>
+<td><p>BB_feeder_main_V1 x1</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>C2837587</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Conn_BNC_KH-BNC50-3511</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">KH-BNC50-3511</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x1; BB_feeder_main_V1 x1</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>16</p></td>
+<td class="text-right"><p>24</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>C2869734</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LM66100DCK</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SOT-363_SC-70-6</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x2; BB_feeder_main_V1 x2</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>16</p></td>
+<td class="text-right"><p>32</p></td>
+<td class="text-right"><p>48</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>C3742816</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TSSP6038</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Vishay-panhead</span></code></p></td>
+<td><p>BB_IR_light_curtain_V2_38k x4</p></td>
+<td class="text-right"><p>24</p></td>
+<td class="text-right"><p>96</p></td>
+<td class="text-right"><p>192</p></td>
+<td class="text-right"><p>288</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>C5252984</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LED_150060GS75000</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0603</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x2; BB_feeder_main_V1 x1; BB_lighting_V1 x1; BB_screen_main_V1 x1; BB_tunnel_V1 x1; BB_nosepoke_V1 x1</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>32</p></td>
+<td class="text-right"><p>64</p></td>
+<td class="text-right"><p>96</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>C5342047</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Ind_XAL5030-332MEC</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">L_coilcraft_XAL50XX</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x1</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>C5441017</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Barrel_Jack_Switch</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Conn_BarrelJack_Wurth_694106301002</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x1</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>C6784997</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LED_150060YS75000</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0603</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x1; BB_feeder_main_V1 x1; BB_lighting_V1 x1; BB_screen_main_V1 x1; BB_tunnel_V1 x1; BB_nosepoke_V1 x1</p></td>
+<td class="text-right"><p>7</p></td>
+<td class="text-right"><p>28</p></td>
+<td class="text-right"><p>56</p></td>
+<td class="text-right"><p>84</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>C7470733</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DY-IRS3216176-3T-09</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1206</span></code></p></td>
+<td><p>BB_IR_light_curtain_V2_38k x4</p></td>
+<td class="text-right"><p>24</p></td>
+<td class="text-right"><p>96</p></td>
+<td class="text-right"><p>192</p></td>
+<td class="text-right"><p>288</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>C7499336</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">M20-7822046</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Placeholder</span></code></p></td>
+<td><p>BB_screen_main_V1 x2</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>16</p></td>
+<td class="text-right"><p>32</p></td>
+<td class="text-right"><p>48</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>C18078070</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SW_TL3305AF160QG</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SW_Push_TL3305</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x3; BB_feeder_main_V1 x3; BB_lighting_V1 x3; BB_screen_main_V1 x3; BB_tunnel_V1 x3; BB_nosepoke_V1 x3</p></td>
+<td class="text-right"><p>21</p></td>
+<td class="text-right"><p>84</p></td>
+<td class="text-right"><p>168</p></td>
+<td class="text-right"><p>252</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>C19077344</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Conn-DB9_D09P33E4PA00LF</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Conn_DB9_D09P33E4PA00LF</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x1; BB_feeder_main_V1 x1; BB_screen_main_V1 x1; BB_tunnel_V1 x1; BB_nosepoke_V1 x1</p></td>
+<td class="text-right"><p>6</p></td>
+<td class="text-right"><p>24</p></td>
+<td class="text-right"><p>48</p></td>
+<td class="text-right"><p>72</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>C20345394</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TVS_ESD321DYAR</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">D_SOD-523</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x4</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>16</p></td>
+<td class="text-right"><p>32</p></td>
+<td class="text-right"><p>48</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>C20625731</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Crystal_ABM8-272-T3</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Crystal_SMD_Abracon_ABM8</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x1; BB_feeder_main_V1 x1; BB_lighting_V1 x1; BB_screen_main_V1 x1; BB_tunnel_V1 x1; BB_nosepoke_V1 x1</p></td>
+<td class="text-right"><p>7</p></td>
+<td class="text-right"><p>28</p></td>
+<td class="text-right"><p>56</p></td>
+<td class="text-right"><p>84</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>C22440024</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TVS_ESD5Z3.3T5G</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">D_SOD-523</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x2; BB_feeder_main_V1 x1; BB_lighting_V1 x1; BB_screen_main_V1 x1; BB_tunnel_V1 x1; BB_nosepoke_V1 x1</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>32</p></td>
+<td class="text-right"><p>64</p></td>
+<td class="text-right"><p>96</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>C41361375</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SX3M4.9152A10F20TNN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Crystal_SMD_3225-4Pin_3.2x2.5mm</span></code></p></td>
+<td><p>BB_IR_light_curtain_V2_38k x1</p></td>
+<td class="text-right"><p>6</p></td>
+<td class="text-right"><p>24</p></td>
+<td class="text-right"><p>48</p></td>
+<td class="text-right"><p>72</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0R</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0603</span></code></p></td>
+<td><p>BB_lighting_V1 x3; BB_tunnel_V1 x1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>16</p></td>
+<td class="text-right"><p>32</p></td>
+<td class="text-right"><p>48</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.05k</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0603</span></code></p></td>
+<td><p>BB_feeder_main_V1 x1</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.6k</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0603</span></code></p></td>
+<td><p>BB_lighting_V1 x2</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>16</p></td>
+<td class="text-right"><p>24</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">100k</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0603</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x2; BB_feeder_main_V1 x6; BB_lighting_V1 x6; BB_screen_main_V1 x4; BB_tunnel_V1 x6; BB_nosepoke_V1 x6</p></td>
+<td class="text-right"><p>34</p></td>
+<td class="text-right"><p>136</p></td>
+<td class="text-right"><p>272</p></td>
+<td class="text-right"><p>408</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">100kR</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0603</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x1</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">100nF</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0603</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x20; BB_feeder_main_V1 x22; BB_feeder_IRBarrier_V1 x1; BB_lighting_V1 x16; BB_screen_main_V1 x16; BB_IR_light_curtain_V2_38k x2; BB_tunnel_V1 x16; BB_nosepoke_V1 x17</p></td>
+<td class="text-right"><p>136</p></td>
+<td class="text-right"><p>544</p></td>
+<td class="text-right"><p>1088</p></td>
+<td class="text-right"><p>1632</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">10k</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0603</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x7; BB_feeder_main_V1 x9; BB_lighting_V1 x9; BB_screen_main_V1 x7; BB_IR_light_curtain_V2_38k x1; BB_tunnel_V1 x8; BB_nosepoke_V1 x6</p></td>
+<td class="text-right"><p>59</p></td>
+<td class="text-right"><p>236</p></td>
+<td class="text-right"><p>472</p></td>
+<td class="text-right"><p>708</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">10kR</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0603</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x5</p></td>
+<td class="text-right"><p>5</p></td>
+<td class="text-right"><p>20</p></td>
+<td class="text-right"><p>40</p></td>
+<td class="text-right"><p>60</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">10uF</span> <span class="pre">25V</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1210</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x1</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">10µF</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0603</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x1; BB_lighting_V1 x2; BB_screen_main_V1 x2; BB_tunnel_V1 x2; BB_nosepoke_V1 x2</p></td>
+<td class="text-right"><p>11</p></td>
+<td class="text-right"><p>44</p></td>
+<td class="text-right"><p>88</p></td>
+<td class="text-right"><p>132</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">10µF</span> <span class="pre">25V</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0603</span></code></p></td>
+<td><p>BB_lighting_V1 x1</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">115k</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0603</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x1</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">150k</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0603</span></code></p></td>
+<td><p>BB_nosepoke_V1 x1</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">15pF</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0603</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x2; BB_feeder_main_V1 x2; BB_lighting_V1 x2; BB_screen_main_V1 x2; BB_tunnel_V1 x2; BB_nosepoke_V1 x2</p></td>
+<td class="text-right"><p>14</p></td>
+<td class="text-right"><p>56</p></td>
+<td class="text-right"><p>112</p></td>
+<td class="text-right"><p>168</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1k</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0603</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x2; BB_feeder_main_V1 x2; BB_lighting_V1 x3; BB_screen_main_V1 x2; BB_tunnel_V1 x2; BB_nosepoke_V1 x2</p></td>
+<td class="text-right"><p>15</p></td>
+<td class="text-right"><p>60</p></td>
+<td class="text-right"><p>120</p></td>
+<td class="text-right"><p>180</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1uF</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0603</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x4; BB_feeder_main_V1 x4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>32</p></td>
+<td class="text-right"><p>64</p></td>
+<td class="text-right"><p>96</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1uF</span> <span class="pre">25V</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0603</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x1</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1µF</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0603</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x2; BB_feeder_main_V1 x2; BB_lighting_V1 x3; BB_screen_main_V1 x2; BB_IR_light_curtain_V2_38k x2; BB_tunnel_V1 x2; BB_nosepoke_V1 x2</p></td>
+<td class="text-right"><p>27</p></td>
+<td class="text-right"><p>108</p></td>
+<td class="text-right"><p>216</p></td>
+<td class="text-right"><p>324</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2.2uF</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0603</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x2</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>16</p></td>
+<td class="text-right"><p>24</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">20k</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0603</span></code></p></td>
+<td><p>BB_IR_light_curtain_V2_38k x2</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>48</p></td>
+<td class="text-right"><p>96</p></td>
+<td class="text-right"><p>144</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">220nF</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0603</span></code></p></td>
+<td><p>BB_feeder_main_V1 x2</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>16</p></td>
+<td class="text-right"><p>24</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">22k</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0603</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x1</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">22uF</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1210</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x1</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">27R</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0603</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x4; BB_feeder_main_V1 x2; BB_lighting_V1 x2; BB_screen_main_V1 x2; BB_tunnel_V1 x2; BB_nosepoke_V1 x2</p></td>
+<td class="text-right"><p>16</p></td>
+<td class="text-right"><p>64</p></td>
+<td class="text-right"><p>128</p></td>
+<td class="text-right"><p>192</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">300R</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0603</span></code></p></td>
+<td><p>BB_feeder_IRBarrier_V1 x1; BB_nosepoke_V1 x1</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>16</p></td>
+<td class="text-right"><p>24</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">30k</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0603</span></code></p></td>
+<td><p>BB_feeder_main_V1 x1; BB_feeder_IRBarrier_V1 x1; BB_nosepoke_V1 x1</p></td>
+<td class="text-right"><p>3</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>24</p></td>
+<td class="text-right"><p>36</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">33k</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0603</span></code></p></td>
+<td><p>BB_feeder_main_V1 x1</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">4.7nF</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0603</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x2</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>16</p></td>
+<td class="text-right"><p>24</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">4.7µF</span> <span class="pre">16V</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1206</span></code></p></td>
+<td><p>BB_feeder_main_V1 x1</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">470R</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0603</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x3; BB_feeder_main_V1 x2; BB_lighting_V1 x2; BB_screen_main_V1 x2; BB_tunnel_V1 x2; BB_nosepoke_V1 x2</p></td>
+<td class="text-right"><p>15</p></td>
+<td class="text-right"><p>60</p></td>
+<td class="text-right"><p>120</p></td>
+<td class="text-right"><p>180</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">47pF</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0603</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x4; BB_feeder_main_V1 x2; BB_lighting_V1 x2; BB_screen_main_V1 x2; BB_tunnel_V1 x2; BB_nosepoke_V1 x2</p></td>
+<td class="text-right"><p>16</p></td>
+<td class="text-right"><p>64</p></td>
+<td class="text-right"><p>128</p></td>
+<td class="text-right"><p>192</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">5.1k</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0603</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x4; BB_feeder_main_V1 x2; BB_lighting_V1 x2; BB_screen_main_V1 x2; BB_tunnel_V1 x2; BB_nosepoke_V1 x2</p></td>
+<td class="text-right"><p>16</p></td>
+<td class="text-right"><p>64</p></td>
+<td class="text-right"><p>128</p></td>
+<td class="text-right"><p>192</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">56k</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0603</span></code></p></td>
+<td><p>BB_tunnel_V1 x1</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">5k</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0603</span></code></p></td>
+<td><p>BB_feeder_main_V1 x1</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">60.4R</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0603</span></code></p></td>
+<td><p>BB_RPI_shield_V1 x4</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>16</p></td>
+<td class="text-right"><p>32</p></td>
+<td class="text-right"><p>48</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">68mR</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0603</span></code></p></td>
+<td><p>BB_feeder_main_V1 x2</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>16</p></td>
+<td class="text-right"><p>24</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">91k</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0603</span></code></p></td>
+<td><p>BB_lighting_V1 x1</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Conn_Picoblade_Molex_53047-0310</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Conn_Molex_PicoBlade_53048-0310_1x03_P1.25mm_Horizontal</span></code></p></td>
+<td><p>BB_feeder_IRBarrier_V1 x1</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td><p>LCSC column contains <code class="docutils literal notranslate"><span class="pre">53048-0310</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GP1A57HRJ00F</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SHARP-GP1A57HRJ00F</span></code></p></td>
+<td><p>BB_feeder_IRBarrier_V1 x1</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td><p>LCSC column contains <code class="docutils literal notranslate"><span class="pre">GP1A57HRJ00F</span></code>; same value and footprint carry LCSC C919627 on other boards; not merged</p></td>
+</tr>
+<tr class="row-even"><td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TestPoint</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TestPoint_Pad_D1.0mm</span></code></p></td>
+<td><p>BB_IR_light_curtain_V2_38k x3</p></td>
+<td class="text-right"><p>18</p></td>
+<td class="text-right"><p>72</p></td>
+<td class="text-right"><p>144</p></td>
+<td class="text-right"><p>216</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TestPoint</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TestPoint_THTPad_D2.0mm_Drill1.0mm</span></code></p></td>
+<td><p>BB_tunnel_V1 x3; BB_nosepoke_V1 x3</p></td>
+<td class="text-right"><p>6</p></td>
+<td class="text-right"><p>24</p></td>
+<td class="text-right"><p>48</p></td>
+<td class="text-right"><p>72</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</details><p>Download: <a class="reference download internal" download="" href="../_downloads/10f1f3b423cb2d5806b99c10e700420f/electronic_components.csv"><code class="xref download docutils literal notranslate"><span class="pre">electronic_components.csv</span></code></a> (the same rows, with the grouping rule in the first column)</p>
+<p>How complete the LCSC numbers are, board by board:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Board</p></th>
+<th class="head text-right"><p>Rows in <code class="docutils literal notranslate"><span class="pre">bom.csv</span></code></p></th>
+<th class="head text-right"><p>Components on one board</p></th>
+<th class="head text-right"><p>Rows with an LCSC number</p></th>
+<th class="head text-right"><p>Rows with other text in the LCSC column</p></th>
+<th class="head text-right"><p>Rows with an empty LCSC column</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BB_RPI_shield_V1</span></code></p></td>
+<td class="text-right"><p>50</p></td>
+<td class="text-right"><p>121</p></td>
+<td class="text-right"><p>28</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>22</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BB_feeder_main_V1</span></code></p></td>
+<td class="text-right"><p>41</p></td>
+<td class="text-right"><p>93</p></td>
+<td class="text-right"><p>23</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>18</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BB_feeder_IRBarrier_V1</span></code></p></td>
+<td class="text-right"><p>5</p></td>
+<td class="text-right"><p>5</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>3</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BB_lighting_V1</span></code></p></td>
+<td class="text-right"><p>35</p></td>
+<td class="text-right"><p>91</p></td>
+<td class="text-right"><p>20</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>15</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BB_screen_main_V1</span></code></p></td>
+<td class="text-right"><p>28</p></td>
+<td class="text-right"><p>66</p></td>
+<td class="text-right"><p>17</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>11</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BB_IR_light_curtain_V2_38k</span></code></p></td>
+<td class="text-right"><p>13</p></td>
+<td class="text-right"><p>27</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>5</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BB_tunnel_V1</span></code></p></td>
+<td class="text-right"><p>31</p></td>
+<td class="text-right"><p>73</p></td>
+<td class="text-right"><p>17</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>14</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BB_nosepoke_V1</span></code></p></td>
+<td class="text-right"><p>31</p></td>
+<td class="text-right"><p>71</p></td>
+<td class="text-right"><p>16</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>15</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Download: <a class="reference download internal" download="" href="../_downloads/a16055beaef3d3758f4e98d930714833/board_bom_summary.csv"><code class="xref download docutils literal notranslate"><span class="pre">board_bom_summary.csv</span></code></a></p>
+</section>
+<section id="master-bom-rows">
+<h2>Master BOM rows<a class="headerlink" href="#master-bom-rows" title="Link to this heading">¶</a></h2>
+<p>The Master BOM lists the mechanical parts, fasteners, cables, purchased components and tools. Each row with a whole-number quantity is multiplied as it is written.</p>
+<div class="warning admonition">
+<p class="admonition-title">Three things to know about these numbers</p>
+<ol class="arabic simple">
+<li><p><strong>The screen rows count one screen, and a box has two.</strong> For <code class="docutils literal notranslate"><span class="pre">PRT-SCR-001</span></code>, <code class="docutils literal notranslate"><span class="pre">PRT-SCR-002</span></code>, <code class="docutils literal notranslate"><span class="pre">PCB-SCR-001</span></code>, <code class="docutils literal notranslate"><span class="pre">PCB-SCR-002</span></code>, <code class="docutils literal notranslate"><span class="pre">CMP-SCR-TFT-2.8</span></code> and <code class="docutils literal notranslate"><span class="pre">CBL-PICO-3P-50MM</span></code>, the Master BOM gives half the quantity of the screen tutorial, which builds both screens. The column <em>Tutorials, per box</em> shows the tutorial’s figure. Until the Master BOM is corrected, <strong>use the tutorial’s figure for these six rows</strong> and multiply it yourself.</p></li>
+<li><p><strong>Three identifiers appear on two rows each</strong> (<code class="docutils literal notranslate"><span class="pre">FST-M3X8</span></code>, <code class="docutils literal notranslate"><span class="pre">FST-M3X10</span></code>, <code class="docutils literal notranslate"><span class="pre">PCB-PBG-002</span></code>). Each row is multiplied separately; whether the two rows of a pair add up or repeat each other is not stated in the file.</p></li>
+<li><p>The column <em>Tutorials, per box</em> is the sum of the quantities given for that identifier in the parts tables of the six tutorials. It is shown for comparison. Where it differs from the Master BOM the <em>Remark</em> says so; for fasteners and inserts the Master BOM figure is larger than the tutorials’ sum, and the file does not say why.</p></li>
+</ol>
+</div>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Item ID</p></th>
+<th class="head"><p>Module</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head text-right"><p>1 box</p></th>
+<th class="head text-right"><p>4 boxes</p></th>
+<th class="head text-right"><p>8 boxes</p></th>
+<th class="head text-right"><p>12 boxes</p></th>
+<th class="head text-right"><p>Tutorials, per box</p></th>
+<th class="head"><p>Remark</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PRT-ENC-001</span></code></p></td>
+<td><p>enclosure</p></td>
+<td><p>enclosure base plate</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>1</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PRT-ENC-002</span></code></p></td>
+<td><p>enclosure</p></td>
+<td><p>enclosure support pillar</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>16</p></td>
+<td class="text-right"><p>32</p></td>
+<td class="text-right"><p>48</p></td>
+<td class="text-right"><p>4</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PRT-ENC-003</span></code></p></td>
+<td><p>enclosure</p></td>
+<td><p>feeder wall panel, layer 1</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>1</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PRT-ENC-004</span></code></p></td>
+<td><p>enclosure</p></td>
+<td><p>feeder wall panel, layer 2</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>1</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PRT-ENC-005</span></code></p></td>
+<td><p>enclosure</p></td>
+<td><p>screen wall panel, layer 1</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>1</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PRT-ENC-006</span></code></p></td>
+<td><p>enclosure</p></td>
+<td><p>screen wall panel, layer 2</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>1</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PRT-ENC-007</span></code></p></td>
+<td><p>enclosure</p></td>
+<td><p>master-module wall panel, layer 1</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>1</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PRT-ENC-008</span></code></p></td>
+<td><p>enclosure</p></td>
+<td><p>master-module wall panel, layer 2</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>1</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PRT-ENC-009</span></code></p></td>
+<td><p>enclosure</p></td>
+<td><p>door wall panel, layer 1</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>1</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PRT-ENC-010</span></code></p></td>
+<td><p>enclosure</p></td>
+<td><p>door wall panel, layer 2</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>1</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PRT-ENC-011</span></code></p></td>
+<td><p>enclosure</p></td>
+<td><p>enclosure door panel</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>1</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PRT-ENC-012</span></code></p></td>
+<td><p>enclosure</p></td>
+<td><p>door locking element</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>1</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PRT-ENC-013</span></code></p></td>
+<td><p>enclosure</p></td>
+<td><p>enclosure door button</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>1</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PRT-ENC-014</span></code></p></td>
+<td><p>enclosure</p></td>
+<td><p>clear enclosure top panel</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>1</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FST-NUT-M5-HEX</span></code></p></td>
+<td><p>enclosure</p></td>
+<td><p>M5 hex nut</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>32</p></td>
+<td class="text-right"><p>64</p></td>
+<td class="text-right"><p>96</p></td>
+<td class="text-right"><p>8</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FST-M5X50</span></code></p></td>
+<td><p>enclosure</p></td>
+<td><p>M5 × 50 mm socket-head cap screw</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>48</p></td>
+<td class="text-right"><p>96</p></td>
+<td class="text-right"><p>144</p></td>
+<td class="text-right"><p>12</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FST-M3X8</span></code></p></td>
+<td><p>enclosure</p></td>
+<td><p>M3 × 8 mm hex-socket button screw</p></td>
+<td class="text-right"><p>16</p></td>
+<td class="text-right"><p>64</p></td>
+<td class="text-right"><p>128</p></td>
+<td class="text-right"><p>192</p></td>
+<td class="text-right"><p>16</p></td>
+<td><p><strong>identifier used on more than one row</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FST-M3X10</span></code></p></td>
+<td><p>enclosure</p></td>
+<td><p>M3 × 10 mm Hex Socket Countersunk Screw</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>16</p></td>
+<td class="text-right"><p>24</p></td>
+<td class="text-right"><p>4</p></td>
+<td><p><strong>identifier used on more than one row</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CMP-ENC-BIN</span></code></p></td>
+<td><p>enclosure</p></td>
+<td><p>removable plastic bin</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>1</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FST-HIN</span></code></p></td>
+<td><p>enclosure</p></td>
+<td><p>door hinge</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>16</p></td>
+<td class="text-right"><p>24</p></td>
+<td class="text-right"><p>2</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PRT-FDR-001</span></code></p></td>
+<td><p>feeder</p></td>
+<td><p>feeder main base</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>1</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PRT-FDR-002</span></code></p></td>
+<td><p>feeder</p></td>
+<td><p>feeder front part</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>1</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PRT-FDR-003</span></code></p></td>
+<td><p>feeder</p></td>
+<td><p>feeder back cover</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>1</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PRT-FDR-004</span></code></p></td>
+<td><p>feeder</p></td>
+<td><p>feeder rotor</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>1</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PCB-FDR-001</span></code></p></td>
+<td><p>feeder</p></td>
+<td><p>main feeder PCB</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>1</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PCB-FDR-002</span></code></p></td>
+<td><p>feeder</p></td>
+<td><p>feeder IR barrier PCB</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>1</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CMP-FDR-MOT</span></code></p></td>
+<td><p>feeder</p></td>
+<td><p>stepper motor</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>1</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">CBL-PICO-3P-150MM</span></code></p></td>
+<td><p>feeder</p></td>
+<td><p>3-pos receptacle-to-receptacle, 1.25mm pitch, 28 AWG, 150mm.</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>1</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PRT-LGT-001</span></code></p></td>
+<td><p>light ring</p></td>
+<td><p>light ring base</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>1</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PRT-LGT-002</span></code></p></td>
+<td><p>light ring</p></td>
+<td><p>light ring cap</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>1</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PRT-LGT-003</span></code></p></td>
+<td><p>light ring</p></td>
+<td><p>light diffuser / cover</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>1</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PCB-LGT-001</span></code></p></td>
+<td><p>light ring</p></td>
+<td><p>light ring PCB</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>1</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PRT-PBG-001</span></code></p></td>
+<td><p>photobeam gate</p></td>
+<td><p>Custom 3D-printed photobeam passage</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>1</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PRT-PBG-002</span></code></p></td>
+<td><p>photobeam gate</p></td>
+<td><p>Custom laser-cut passage back cover</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>16</p></td>
+<td class="text-right"><p>24</p></td>
+<td class="text-right"><p>2</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PCB-PBG-001</span></code></p></td>
+<td><p>photobeam gate</p></td>
+<td><p>Custom PCB - Beam gate controller</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>1</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PCB-PBG-002</span></code></p></td>
+<td><p>photobeam gate</p></td>
+<td><p>Custom PCB - IR beam-break array</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>16</p></td>
+<td class="text-right"><p>24</p></td>
+<td class="text-right"><p>2</p></td>
+<td><p><strong>identifier used on more than one row</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PCB-PBG-002</span></code></p></td>
+<td><p>photobeam gate</p></td>
+<td><p>Molex PicoBlade cable assembly, 6-pos receptacle-to-receptacle, 1.25mm pitch, 28 AWG, 600mm.</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>16</p></td>
+<td class="text-right"><p>32</p></td>
+<td class="text-right"><p>48</p></td>
+<td class="text-right"><p>2</p></td>
+<td><p><strong>identifier used on more than one row</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PRT-SCR-001</span></code></p></td>
+<td><p>screen</p></td>
+<td><p>display frame</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>2</p></td>
+<td><p>tutorial parts tables add up to 2</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PRT-SCR-002</span></code></p></td>
+<td><p>screen</p></td>
+<td><p>display back cover</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>2</p></td>
+<td><p>tutorial parts tables add up to 2</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PCB-SCR-001</span></code></p></td>
+<td><p>screen</p></td>
+<td><p>custom main screen PCB</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>2</p></td>
+<td><p>tutorial parts tables add up to 2</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PCB-SCR-002</span></code></p></td>
+<td><p>screen</p></td>
+<td><p>IR circuit board</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>16</p></td>
+<td class="text-right"><p>24</p></td>
+<td class="text-right"><p>4</p></td>
+<td><p>tutorial parts tables add up to 4</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">CMP-SCR-TFT-2.8</span></code></p></td>
+<td><p>screen</p></td>
+<td><p>TFT LCD with touchscreen breakout board</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>2</p></td>
+<td><p>tutorial parts tables add up to 2</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CBL-PICO-3P-50MM</span></code></p></td>
+<td><p>screen</p></td>
+<td><p>Molex PicoBlade cable assembly, 3-circuit, double-ended, 50mm length.</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>16</p></td>
+<td class="text-right"><p>24</p></td>
+<td class="text-right"><p>4</p></td>
+<td><p>tutorial parts tables add up to 4</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PRT-BMT-001</span></code></p></td>
+<td><p>water bottle mount</p></td>
+<td><p>Custom 3D-printed bracket that mounts directly to the exterior wall to secure the water bottle.</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>1</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TOL-HEXKEY-4MM</span></code></p></td>
+<td><p>various</p></td>
+<td><p>4 mm hex key</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>1</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TBC-HEXKEY-2.5MM</span></code></p></td>
+<td><p>various</p></td>
+<td><p>2.5 mm hex key</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>1</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TOL-FORC-</span></code></p></td>
+<td><p>various (screen, light ring)</p></td>
+<td><p>Precision stainless steel tweezers, serrated tips, 150mm length.</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FST-M3X6</span></code></p></td>
+<td><p>various (screen, light ring, water bottle mount, photobeam gate)</p></td>
+<td><p>A2 stainless steel button-head socket screw, M3 x 6mm, hex drive.</p></td>
+<td class="text-right"><p>39</p></td>
+<td class="text-right"><p>156</p></td>
+<td class="text-right"><p>312</p></td>
+<td class="text-right"><p>468</p></td>
+<td class="text-right"><p>39</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FST-M3X8</span></code></p></td>
+<td><p>various (enclosure, feeder)</p></td>
+<td><p>M3x8 mm hex socket button screw</p></td>
+<td class="text-right"><p>17</p></td>
+<td class="text-right"><p>68</p></td>
+<td class="text-right"><p>136</p></td>
+<td class="text-right"><p>204</p></td>
+<td class="text-right"><p>16</p></td>
+<td><p><strong>identifier used on more than one row</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FST-M3X10</span></code></p></td>
+<td><p>various (enclosure, light ring)</p></td>
+<td><p>M3x10 mm hex socket button screw</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>16</p></td>
+<td class="text-right"><p>32</p></td>
+<td class="text-right"><p>48</p></td>
+<td class="text-right"><p>4</p></td>
+<td><p><strong>identifier used on more than one row</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FST-NUT-M3-HEX</span></code></p></td>
+<td><p>various (enclosure, light ring)</p></td>
+<td><p>M3 hex nut</p></td>
+<td class="text-right"><p>42</p></td>
+<td class="text-right"><p>168</p></td>
+<td class="text-right"><p>336</p></td>
+<td class="text-right"><p>504</p></td>
+<td class="text-right"><p>30</p></td>
+<td><p>tutorial parts tables add up to 30</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FST-INS-M3-BRASS</span></code></p></td>
+<td><p>various (screen, light ring, water bottle mount, feeder)</p></td>
+<td><p>M3 brass threaded insert for plastics, tapered, flush install.</p></td>
+<td class="text-right"><p>100</p></td>
+<td class="text-right"><p>400</p></td>
+<td class="text-right"><p>800</p></td>
+<td class="text-right"><p>1200</p></td>
+<td class="text-right"><p>65</p></td>
+<td><p>tutorial parts tables add up to 65</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Download: <a class="reference download internal" download="" href="../_downloads/64d7fd1e4d552bcab818de9f07dc2b46/master_bom_quantities.csv"><code class="xref download docutils literal notranslate"><span class="pre">master_bom_quantities.csv</span></code></a></p>
+<section id="rows-that-are-not-multiplied">
+<h3>Rows that are not multiplied<a class="headerlink" href="#rows-that-are-not-multiplied" title="Link to this heading">¶</a></h3>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>Line in <code class="docutils literal notranslate"><span class="pre">BOM.csv</span></code></p></th>
+<th class="head"><p>Item ID</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Quantity as written</p></th>
+<th class="head"><p>Unit</p></th>
+<th class="head"><p>Why it is not multiplied</p></th>
+<th class="head"><p>Quantity in the tutorials</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CMP-ENC-FOOT</span></code></p></td>
+<td><p>adhesive rubber/polyurethane feet</p></td>
+<td><p>na</p></td>
+<td><p>as needed</p></td>
+<td><p>quantity is not a whole number</p></td>
+<td><p><a class="reference external" href="http://mod-frm-assembly.md">mod-frm-assembly.md</a>: 8</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>31</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TBC-TAPE</span></code></p></td>
+<td><p>tape for temporary PicoBlade cable positioning</p></td>
+<td><p>as required</p></td>
+<td><p>length</p></td>
+<td><p>quantity is not a whole number</p></td>
+<td><p><a class="reference external" href="http://mod-fdr-assembly.md">mod-fdr-assembly.md</a>: as required</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>85</p></td>
+<td><p><em>(none)</em></p></td>
+<td><p>tunnel covver cut x 3 MM</p></td>
+<td><p>2</p></td>
+<td><p></p></td>
+<td><p>no item_id</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Download: <a class="reference download internal" download="" href="../_downloads/912a143744c80175b775789234eac6e7/master_bom_not_multiplied.csv"><code class="xref download docutils literal notranslate"><span class="pre">master_bom_not_multiplied.csv</span></code></a></p>
+<p>The Master BOM also ends with 29 empty rows, which are ignored.</p>
+</section>
+<section id="what-the-master-bom-does-not-contain">
+<h3>What the Master BOM does not contain<a class="headerlink" href="#what-the-master-bom-does-not-contain" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>The main-module board</strong> (<code class="docutils literal notranslate"><span class="pre">BB_RPI_shield_V1</span></code>) and <strong>the nosepoke board</strong> (<code class="docutils literal notranslate"><span class="pre">BB_nosepoke_V1</span></code>): no row. They are in the boards table above.</p></li>
+<li><p><strong>The items of <a class="reference internal" href="../hardware/pcbs.html"><span class="doc">Circuit boards (PCBs)</span></a> under “Additional components to order”</strong> that have no Master BOM row: the 12 V power adapter, the DB9 cables between modules, the camera and the USB-C cable. No document states how many DB9 cables a box needs: count them from your own layout.</p></li>
+<li><p>Four identifiers used by the tutorials have no row of that name in the Master BOM: <code class="docutils literal notranslate"><span class="pre">FST-M3X6-SHCS</span></code> and <code class="docutils literal notranslate"><span class="pre">FST-M3X8-SHCS</span></code> (feeder tutorial), <code class="docutils literal notranslate"><span class="pre">TBC-CBL-PBG-001</span></code> (photobeam-gate tutorial; the Master BOM lists this cable under <code class="docutils literal notranslate"><span class="pre">PCB-PBG-002</span></code>) and <code class="docutils literal notranslate"><span class="pre">TOL-FORC</span></code> (written <code class="docutils literal notranslate"><span class="pre">TOL-FORC-</span></code> in the Master BOM).</p></li>
+</ul>
+</section>
+</section>
+<section id="keeping-the-tables-up-to-date">
+<h2>Keeping the tables up to date<a class="headerlink" href="#keeping-the-tables-up-to-date" title="Link to this heading">¶</a></h2>
+<p>The generated files are in <code class="docutils literal notranslate"><span class="pre">source/build/quantities/generated/</span></code>. After changing the Master BOM, a tutorial’s parts table, <code class="docutils literal notranslate"><span class="pre">boards_per_box.csv</span></code> or a board BOM copy, run from the root of the Documentation repository:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>tools/quantity_planner.py<span class="w">           </span><span class="c1"># write the tables again</span>
+python<span class="w"> </span>tools/quantity_planner.py<span class="w"> </span>--check<span class="w">   </span><span class="c1"># verify: exits with an error if a file is out of date</span>
+</pre></div>
+</div>
+<p>The script needs Python 3.10 or newer and nothing else. <code class="docutils literal notranslate"><span class="pre">--check</span></code> also verifies that the copies of the board BOMs in <code class="docutils literal notranslate"><span class="pre">source/build/quantities/board-boms/</span></code> match the files of the recorded commit (<code class="docutils literal notranslate"><span class="pre">SOURCE.json</span></code> in that folder). To move to newer board files, replace the copies, update <code class="docutils literal notranslate"><span class="pre">SOURCE.json</span></code>, and run the script.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="safety.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Safety notes</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="bom.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Master bill of materials</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, NERB team
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            <div class="icons">
+              <a class="muted-link " href="https://open-beatbox.github.io/" aria-label="Project Website">Website</a>
+              <a class="muted-link " href="https://github.com/Open-BeatBox" aria-label="GitHub">GitHub</a>
+              <a class="muted-link " href="https://github.com/Open-BeatBox/Open-BeatBox.github.io/discussions" aria-label="Discussions">Discussions</a>
+              
+            </div>
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">How many boards and parts for 4, 8 or 12 boxes</a><ul>
+<li><a class="reference internal" href="#what-the-tables-are-made-from">What the tables are made from</a></li>
+<li><a class="reference internal" href="#calculator">Calculator</a></li>
+<li><a class="reference internal" href="#boards-to-order">Boards to order</a></li>
+<li><a class="reference internal" href="#electronic-components-on-the-boards">Electronic components on the boards</a></li>
+<li><a class="reference internal" href="#master-bom-rows">Master BOM rows</a><ul>
+<li><a class="reference internal" href="#rows-that-are-not-multiplied">Rows that are not multiplied</a></li>
+<li><a class="reference internal" href="#what-the-master-bom-does-not-contain">What the Master BOM does not contain</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#keeping-the-tables-up-to-date">Keeping the tables up to date</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=a1d499c2"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    </body>
+</html>

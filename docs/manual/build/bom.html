@@ -1,0 +1,514 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="How many boards and parts for 4, 8 or 12 boxes" href="quantities.html"><link rel="prev" title="Screen Module Assembly Instructions" href="assembly-tutorials/modules/mod-scr-assembly.html">
+        <link rel="prefetch" href="../_static/beatbox-logo.png" as="image">
+        <link rel="prefetch" href="../_static/beatbox-logo-dark.png" as="image">
+
+    <link rel="shortcut icon" href="../_static/favicon.png"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+        <title>Master bill of materials - Open-BEATBox Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=6c58ef8a" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --color-brand-primary: #0891b2;
+  --color-brand-content: #0e7490;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #67e8f9;
+  --color-brand-content: #67e8f9;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #67e8f9;
+  --color-brand-content: #67e8f9;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+<div class="announcement">
+  <aside class="announcement-content">
+     <a href="/" style="color:inherit;font-weight:600;text-decoration:none;">← Open-BEATBox Project Website</a> &nbsp;·&nbsp; <a href="/docs/beatbox-assembly-tutorial.html" style="color:inherit;text-decoration:underline;">Interactive Assembly Checklist</a> &nbsp;·&nbsp; <a href="https://github.com/Open-BeatBox" style="color:inherit;text-decoration:underline;">GitHub</a> 
+  </aside>
+</div>
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">Open-BEATBox Documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../_static/beatbox-logo.png" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../_static/beatbox-logo-dark.png" alt="Dark Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">Open-BEATBox Documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Understand</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">What is Open-BEATBox?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../how-it-works.html">How it works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Build</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">Build your own Open-BEATBox</a><input aria-label="Toggle navigation of Build your own Open-BEATBox" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="assembly.html">Assembly tutorials</a><input aria-label="Toggle navigation of Assembly tutorials" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="assembly-tutorials/tutorials_index.html">Open-BEATBox Assembly Tutorials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="assembly-tutorials/conventions.html">Documentation and file conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="assembly-tutorials/modules/mod-frm-assembly.html">Assemble frame structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="assembly-tutorials/modules/mod-frm-assembly.html#enclosure-assembly-instructions">Enclosure Assembly Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="assembly-tutorials/modules/mod-bmt-assembly.html">Water Bottle Mount Assembly Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="assembly-tutorials/modules/mod-fdr-assembly.html">Feeder Module Assembly Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="assembly-tutorials/modules/mod-lgt-assembly.html">Light Ring Module Assembly Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="assembly-tutorials/modules/mod-pbg-assembly.html">Photobeam Gate Assembly Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="assembly-tutorials/modules/mod-scr-assembly.html">Screen Module Assembly Instructions</a></li>
+</ul>
+</li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Master bill of materials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quantities.html">How many boards and parts for 4, 8 or 12 boxes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="safety.html">Safety notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fabrication.html">Fabrication</a></li>
+<li class="toctree-l2"><a class="reference internal" href="video-tutorials.html">Video tutorials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="first-power-up.html">First power-up and test</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../hardware/index.html">Hardware</a><input aria-label="Toggle navigation of Hardware" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../hardware/modules.html">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardware/pcbs.html">Circuit boards (PCBs)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardware/mechanical.html">Mechanical files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardware/ordering-pcbs.html">How to order PCBs for your first BEATBox V3</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hardware/flashing-cards.html">Flashing the module boards</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Run and develop</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../software/index.html">Software</a><input aria-label="Toggle navigation of Software" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../software/install.html">Installing the PC application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../software/pc-app.html">Using the PC application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../software/stages.html">Training stages S1–S4</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../software/configuration.html">Configuring experiments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../software/data-output.html">Data output</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../software/firmware/index.html">Firmware</a><input aria-label="Toggle navigation of Firmware" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../software/firmware/architecture.html">Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../software/firmware/deploy.html">Deploying the firmware</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../software/firmware/cli.html">Validation command-line tool</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../software/firmware/can-intermodule-protocol.html">Inter-module CAN protocol</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../software/development.html">Developing the software</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../protocols/index.html">Protocols</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help and project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../project/index.html">Project</a><input aria-label="Toggle navigation of Project" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../project/repositories.html">Repositories and licences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../project/status.html">Status and open points</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing.html">Contributing</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/Open-BeatBox/Open-BeatBox_Documentation/blob/main/source/build/bom.md?plain=true" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/Open-BeatBox/Open-BeatBox_Documentation/edit/main/source/build/bom.md" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="master-bill-of-materials">
+<h1>Master bill of materials<a class="headerlink" href="#master-bill-of-materials" title="Link to this heading">¶</a></h1>
+<p>The latest Master BOM is maintained alongside the modular assembly tutorials. It covers purchased components, custom parts, fasteners, tools, supplier references, fabrication files, quantities, and revision notes.</p>
+<section id="download">
+<h2>Download<a class="headerlink" href="#download" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><a class="reference download internal" download="" href="../_downloads/4c1041c62a3871e68c1a603ed1025b2f/BOM.xlsx"><code class="xref download docutils literal notranslate"><span class="pre">BOM.xlsx</span> <span class="pre">—</span> <span class="pre">editable</span> <span class="pre">working</span> <span class="pre">file</span></code></a></p></li>
+<li><p><a class="reference download internal" download="" href="../_downloads/fe57d30f470032db4a5380b42fe7102f/BOM.csv"><code class="xref download docutils literal notranslate"><span class="pre">BOM.csv</span> <span class="pre">—</span> <span class="pre">portable</span> <span class="pre">version</span></code></a></p></li>
+<li><p><a class="reference external" href="https://github.com/Open-BeatBox/Open-BeatBox_Documentation/blob/main/source/build/assembly-tutorials/BOM.csv">Preview the CSV on GitHub</a></p></li>
+<li><p><a class="reference internal" href="assembly-tutorials/conventions.html"><span class="doc">Identifier conventions</span></a></p></li>
+</ul>
+<p>The item IDs in the BOM, such as <code class="docutils literal notranslate"><span class="pre">PRT-FDR-001</span></code> and <code class="docutils literal notranslate"><span class="pre">PCB-SCR-002</span></code>, are the references used throughout the module tutorials. Proposed changes should preserve those IDs unless the physical item or compatibility contract changes.</p>
+<p>Building more than one box? <a class="reference internal" href="quantities.html"><span class="doc">How many boards and parts for 4, 8 or 12 boxes</span></a> multiplies the boards, their electronic components and the Master BOM rows for 4, 8 and 12 boxes, and lists the rows that cannot be multiplied yet.</p>
+<div class="warning admonition">
+<p class="admonition-title">Validation required before ordering</p>
+<p>The current BOM still contains fields marked with questions, placeholder paths or suppliers, and duplicate identifiers. A final technical review of the XLSX by the hardware designers remains required before the BOM is tagged as a <code class="docutils literal notranslate"><span class="pre">1.0</span></code> release. Do not treat rows flagged <strong>Needs review</strong> below as purchasing-ready.</p>
+</div>
+<div class="note admonition">
+<p class="admonition-title">Review in progress (17 December 2026)</p>
+<p>The designers (the ICM fab lab) asked for the current component list so that they can update it. What the current files contain, read from <code class="docutils literal notranslate"><span class="pre">BOM.csv</span></code>:</p>
+<ul class="simple">
+<li><p>no row for the main-module board (<code class="docutils literal notranslate"><span class="pre">BB_RPI_shield_V1</span></code>) or the nosepoke board;</p></li>
+<li><p>three identifiers used on two rows each: <code class="docutils literal notranslate"><span class="pre">FST-M3X8</span></code>, <code class="docutils literal notranslate"><span class="pre">FST-M3X10</span></code> and <code class="docutils literal notranslate"><span class="pre">PCB-PBG-002</span></code> (once for a circuit board, once for a cable);</p></li>
+<li><p>the screen-module rows count the parts of <strong>one</strong> screen, while the screen tutorial and <a class="reference internal" href="../hardware/pcbs.html"><span class="doc">Circuit boards (PCBs)</span></a> count the two screens of a box;</p></li>
+<li><p>two rows whose quantity is not a number (<code class="docutils literal notranslate"><span class="pre">CMP-ENC-FOOT</span></code>: “na”; <code class="docutils literal notranslate"><span class="pre">TBC-TAPE</span></code>: “as required”), one last row without an identifier, and 29 empty rows;</p></li>
+<li><p>source-file paths from an earlier folder layout, and board names that do not match the board folders (for example <code class="docutils literal notranslate"><span class="pre">BB_Feeder_main_V1.1</span></code> given for the tunnel controller and for the screen board).</p></li>
+</ul>
+<p>The details are in <a class="reference internal" href="quantities.html"><span class="doc">How many boards and parts for 4, 8 or 12 boxes</span></a> and <a class="reference internal" href="../project/status.html"><span class="doc">Status and open points</span></a> (H1, H2).</p>
+</div>
+</section>
+<section id="browse-the-master-bom">
+<h2>Browse the Master BOM<a class="headerlink" href="#browse-the-master-bom" title="Link to this heading">¶</a></h2>
+<p>Filter the live contents of <code class="docutils literal notranslate"><span class="pre">BOM.csv</span></code> by module, make/buy type, or keyword. Rows with incomplete specifications, placeholder paths, or missing suppliers are flagged <strong>Needs review</strong>.</p>
+
+<div class="bom-explorer" id="bom-explorer">
+  <div class="bom-toolbar">
+    <input type="search" id="bom-search" class="bom-input" placeholder="Search item ID, part, spec, or supplier..." aria-label="Search Master BOM">
+    <select id="bom-module" class="bom-select" aria-label="Filter by module">
+      <option value="">All modules</option>
+      <option value="enclosure">enclosure</option><option value="feeder">feeder</option><option value="light ring">light ring</option><option value="photobeam gate">photobeam gate</option><option value="screen">screen</option><option value="tunnels">tunnels</option><option value="various">various</option><option value="various (enclosure, feeder)">various (enclosure, feeder)</option><option value="various (enclosure, light ring)">various (enclosure, light ring)</option><option value="various (screen, light ring)">various (screen, light ring)</option><option value="various (screen, light ring, water bottle mount, feeder)">various (screen, light ring, water bottle mount, feeder)</option><option value="various (screen, light ring, water bottle mount, photobeam gate)">various (screen, light ring, water bottle mount, photobeam gate)</option><option value="water bottle mount">water bottle mount</option>
+    </select>
+    <select id="bom-makebuy" class="bom-select" aria-label="Filter make or buy">
+      <option value="">Make &amp; Buy</option>
+      <option value="buy">Buy</option>
+      <option value="make">Make (3D print / laser / PCB)</option>
+    </select>
+    <span class="bom-count" id="bom-count">Showing 55 of 55 rows (41 flagged for review)</span>
+  </div>
+  <div class="bom-table-wrap">
+    <table class="bom-table">
+      <thead>
+        <tr>
+          <th>Item ID</th>
+          <th>Module</th>
+          <th>Description</th>
+          <th>Qty</th>
+          <th>Make / Buy</th>
+          <th>Supplier / Ref</th>
+          <th>Link</th>
+        </tr>
+      </thead>
+      <tbody id="bom-tbody">
+        <tr data-module="enclosure" data-makebuy="buy" data-search="cmp-enc-foot enclosure purchased component adhesive rubber/polyurethane feet ø11.2 × 5.1 mm self-adhesive polyurethane rs 3m sj5003"><td><code>CMP-ENC-FOOT</code> <span class="bom-badge bom-badge-draft">Needs review</span></td><td>enclosure</td><td>adhesive rubber/polyurethane feet</td><td class="bom-num">na</td><td>buy</td><td>RS (3M SJ5003)</td><td><a href="https://fr.rs-online.com/web/p/patins-antiderapants/0236464" target="_blank" rel="noopener noreferrer">Link ↗</a></td></tr><tr data-module="enclosure" data-makebuy="make" data-search="prt-enc-001 enclosure laser-cut part enclosure base plate 10 mm acrylic glass (pmma) color black, 380mm x380mm cindar 101 48000 - 10mm"><td><code>PRT-ENC-001</code></td><td>enclosure</td><td>enclosure base plate</td><td class="bom-num">1</td><td>make</td><td>CINDAR (101 48000 - 10mm)</td><td><a href="https://www.plexi-cindar.com/plexiglass-opaque/475-plexiglas-noir-opaque-altuglas-elegant-10mm.html" target="_blank" rel="noopener noreferrer">Link ↗</a></td></tr><tr data-module="enclosure" data-makebuy="make" data-search="prt-enc-002 enclosure 3d-printed part enclosure support pillar black, pla, 0.4mm any black pla filament na"><td><code>PRT-ENC-002</code> <span class="bom-badge bom-badge-draft">Needs review</span></td><td>enclosure</td><td>enclosure support pillar</td><td class="bom-num">4</td><td>make</td><td>Any black PLA filament</td><td>—</td></tr><tr data-module="enclosure" data-makebuy="make" data-search="prt-enc-003 enclosure laser-cut part feeder wall panel, layer 1 3mm, color satin black,  pmma cindar 486"><td><code>PRT-ENC-003</code> <span class="bom-badge bom-badge-draft">Needs review</span></td><td>enclosure</td><td>feeder wall panel, layer 1</td><td class="bom-num">1</td><td>make</td><td>CINDAR (486)</td><td><a href="https://www.plexi-cindar.com/plexiglass-opaque/486-plexiglass-pmma-coule-noir-mat-3-mm-qualite-superieure.html" target="_blank" rel="noopener noreferrer">Link ↗</a></td></tr><tr data-module="enclosure" data-makebuy="make" data-search="prt-enc-004 enclosure laser-cut part feeder wall panel, layer 2 3mm, color satin black,  pmma cindar 486"><td><code>PRT-ENC-004</code> <span class="bom-badge bom-badge-draft">Needs review</span></td><td>enclosure</td><td>feeder wall panel, layer 2</td><td class="bom-num">1</td><td>make</td><td>CINDAR (486)</td><td><a href="https://www.plexi-cindar.com/plexiglass-opaque/486-plexiglass-pmma-coule-noir-mat-3-mm-qualite-superieure.html" target="_blank" rel="noopener noreferrer">Link ↗</a></td></tr><tr data-module="enclosure" data-makebuy="make" data-search="prt-enc-005 enclosure laser-cut part screen wall panel, layer 1 3mm, color satin black,  pmma cindar 486"><td><code>PRT-ENC-005</code> <span class="bom-badge bom-badge-draft">Needs review</span></td><td>enclosure</td><td>screen wall panel, layer 1</td><td class="bom-num">1</td><td>make</td><td>CINDAR (486)</td><td><a href="https://www.plexi-cindar.com/plexiglass-opaque/486-plexiglass-pmma-coule-noir-mat-3-mm-qualite-superieure.html" target="_blank" rel="noopener noreferrer">Link ↗</a></td></tr><tr data-module="enclosure" data-makebuy="make" data-search="prt-enc-006 enclosure laser-cut part screen wall panel, layer 2 3mm, color satin black,  pmma cindar 486"><td><code>PRT-ENC-006</code> <span class="bom-badge bom-badge-draft">Needs review</span></td><td>enclosure</td><td>screen wall panel, layer 2</td><td class="bom-num">1</td><td>make</td><td>CINDAR (486)</td><td><a href="https://www.plexi-cindar.com/plexiglass-opaque/486-plexiglass-pmma-coule-noir-mat-3-mm-qualite-superieure.html" target="_blank" rel="noopener noreferrer">Link ↗</a></td></tr><tr data-module="enclosure" data-makebuy="make" data-search="prt-enc-007 enclosure laser-cut part master-module wall panel, layer 1 3mm, color satin black,  pmma cindar 486"><td><code>PRT-ENC-007</code> <span class="bom-badge bom-badge-draft">Needs review</span></td><td>enclosure</td><td>master-module wall panel, layer 1</td><td class="bom-num">1</td><td>make</td><td>CINDAR (486)</td><td><a href="https://www.plexi-cindar.com/plexiglass-opaque/486-plexiglass-pmma-coule-noir-mat-3-mm-qualite-superieure.html" target="_blank" rel="noopener noreferrer">Link ↗</a></td></tr><tr data-module="enclosure" data-makebuy="make" data-search="prt-enc-008 enclosure laser-cut part master-module wall panel, layer 2 3mm, color satin black,  pmma cindar 486"><td><code>PRT-ENC-008</code> <span class="bom-badge bom-badge-draft">Needs review</span></td><td>enclosure</td><td>master-module wall panel, layer 2</td><td class="bom-num">1</td><td>make</td><td>CINDAR (486)</td><td><a href="https://www.plexi-cindar.com/plexiglass-opaque/486-plexiglass-pmma-coule-noir-mat-3-mm-qualite-superieure.html" target="_blank" rel="noopener noreferrer">Link ↗</a></td></tr><tr data-module="enclosure" data-makebuy="make" data-search="prt-enc-009 enclosure laser-cut part door wall panel, layer 1 3mm, color satin black,  pmma cindar 486"><td><code>PRT-ENC-009</code> <span class="bom-badge bom-badge-draft">Needs review</span></td><td>enclosure</td><td>door wall panel, layer 1</td><td class="bom-num">1</td><td>make</td><td>CINDAR (486)</td><td><a href="https://www.plexi-cindar.com/plexiglass-opaque/486-plexiglass-pmma-coule-noir-mat-3-mm-qualite-superieure.html" target="_blank" rel="noopener noreferrer">Link ↗</a></td></tr><tr data-module="enclosure" data-makebuy="make" data-search="prt-enc-010 enclosure laser-cut part door wall panel, layer 2 3mm, color satin black,  pmma cindar 486"><td><code>PRT-ENC-010</code> <span class="bom-badge bom-badge-draft">Needs review</span></td><td>enclosure</td><td>door wall panel, layer 2</td><td class="bom-num">1</td><td>make</td><td>CINDAR (486)</td><td><a href="https://www.plexi-cindar.com/plexiglass-opaque/486-plexiglass-pmma-coule-noir-mat-3-mm-qualite-superieure.html" target="_blank" rel="noopener noreferrer">Link ↗</a></td></tr><tr data-module="enclosure" data-makebuy="make" data-search="prt-enc-011 enclosure laser-cut part enclosure door panel 3mm, color satin black,  pmma cindar 486"><td><code>PRT-ENC-011</code> <span class="bom-badge bom-badge-draft">Needs review</span></td><td>enclosure</td><td>enclosure door panel</td><td class="bom-num">1</td><td>make</td><td>CINDAR (486)</td><td><a href="https://www.plexi-cindar.com/plexiglass-opaque/486-plexiglass-pmma-coule-noir-mat-3-mm-qualite-superieure.html" target="_blank" rel="noopener noreferrer">Link ↗</a></td></tr><tr data-module="enclosure" data-makebuy="make" data-search="prt-enc-012 enclosure laser-cut part door locking element 3mm, color satin black,  pmma cindar 486"><td><code>PRT-ENC-012</code> <span class="bom-badge bom-badge-draft">Needs review</span></td><td>enclosure</td><td>door locking element</td><td class="bom-num">1</td><td>make</td><td>CINDAR (486)</td><td><a href="https://www.plexi-cindar.com/plexiglass-opaque/486-plexiglass-pmma-coule-noir-mat-3-mm-qualite-superieure.html" target="_blank" rel="noopener noreferrer">Link ↗</a></td></tr><tr data-module="enclosure" data-makebuy="make" data-search="prt-enc-013 enclosure 3d-printed part enclosure door button black, pla, 0.4mm any black pla filament ? na"><td><code>PRT-ENC-013</code> <span class="bom-badge bom-badge-draft">Needs review</span></td><td>enclosure</td><td>enclosure door button</td><td class="bom-num">1</td><td>make</td><td>Any black PLA filament ?</td><td>—</td></tr><tr data-module="enclosure" data-makebuy="make" data-search="prt-enc-014 enclosure laser-cut part clear enclosure top panel mm?, clear, ppma cindar na"><td><code>PRT-ENC-014</code> <span class="bom-badge bom-badge-draft">Needs review</span></td><td>enclosure</td><td>clear enclosure top panel</td><td class="bom-num">1</td><td>make</td><td>CINDAR</td><td>—</td></tr><tr data-module="enclosure" data-makebuy="buy" data-search="fst-nut-m5-hex enclosure fastening hardware m5 hex nut stainless steel rs 189-585"><td><code>FST-NUT-M5-HEX</code></td><td>enclosure</td><td>M5 hex nut</td><td class="bom-num">8</td><td>buy</td><td>RS (189-585)</td><td><a href="https://fr.rs-online.com/web/p/vis-a-six-pans/0293369" target="_blank" rel="noopener noreferrer">Link ↗</a></td></tr><tr data-module="enclosure" data-makebuy="buy" data-search="fst-m5x50 enclosure fastening hardware m5 × 50 mm socket-head cap screw stainless steel rs 4680048"><td><code>FST-M5X50</code></td><td>enclosure</td><td>M5 × 50 mm socket-head cap screw</td><td class="bom-num">12</td><td>buy</td><td>RS (4680048)</td><td><a href="https://befr.rs-online.com/web/p/socket-screws/4680048" target="_blank" rel="noopener noreferrer">Link ↗</a></td></tr><tr data-module="enclosure" data-makebuy="buy" data-search="fst-m3x8 enclosure fastening hardware m3 × 8 mm hex-socket button screw stainless steel rs 483-9543"><td><code>FST-M3X8</code></td><td>enclosure</td><td>M3 × 8 mm hex-socket button screw</td><td class="bom-num">16</td><td>buy</td><td>RS (483-9543)</td><td><a href="https://befr.rs-online.com/web/p/socket-screws/4839543" target="_blank" rel="noopener noreferrer">Link ↗</a></td></tr><tr data-module="enclosure" data-makebuy="buy" data-search="fst-m3x10 enclosure fastening hardware m3 × 10 mm hex socket countersunk screw stainless steel rs 7976266"><td><code>FST-M3X10</code> <span class="bom-badge bom-badge-draft">Needs review</span></td><td>enclosure</td><td>M3 × 10 mm Hex Socket Countersunk Screw</td><td class="bom-num">2</td><td>buy</td><td>RS (7976266)</td><td><a href="https://fr.rs-online.com/web/p/vis-a-six-pans/7976266" target="_blank" rel="noopener noreferrer">Link ↗</a></td></tr><tr data-module="enclosure" data-makebuy="make" data-search="cmp-enc-bin enclosure purchased component removable plastic bin add any relevant details  or description? supplier? product if?"><td><code>CMP-ENC-BIN</code> <span class="bom-badge bom-badge-draft">Needs review</span></td><td>enclosure</td><td>removable plastic bin</td><td class="bom-num">1</td><td>make</td><td>supplier?</td><td>—</td></tr><tr data-module="enclosure" data-makebuy="buy" data-search="fst-hin enclosure fastening hardware door hinge add any relevant details  or description? supplier? product if?"><td><code>FST-HIN</code> <span class="bom-badge bom-badge-draft">Needs review</span></td><td>enclosure</td><td>door hinge</td><td class="bom-num">2</td><td>buy</td><td>supplier?</td><td>—</td></tr><tr data-module="feeder" data-makebuy="make" data-search="prt-fdr-001 feeder 3d-printed part feeder main base black, pla, 0.4mm any black pla filament ? na"><td><code>PRT-FDR-001</code> <span class="bom-badge bom-badge-draft">Needs review</span></td><td>feeder</td><td>feeder main base</td><td class="bom-num">1</td><td>make</td><td>Any black PLA filament ?</td><td>—</td></tr><tr data-module="feeder" data-makebuy="make" data-search="prt-fdr-002 feeder 3d-printed part feeder front part black, pla, 0.4mm any black pla filament ? na"><td><code>PRT-FDR-002</code> <span class="bom-badge bom-badge-draft">Needs review</span></td><td>feeder</td><td>feeder front part</td><td class="bom-num">1</td><td>make</td><td>Any black PLA filament ?</td><td>—</td></tr><tr data-module="feeder" data-makebuy="make" data-search="prt-fdr-003 feeder 3d-printed part feeder back cover black, pla, 0.4mm any black pla filament ? na"><td><code>PRT-FDR-003</code> <span class="bom-badge bom-badge-draft">Needs review</span></td><td>feeder</td><td>feeder back cover</td><td class="bom-num">1</td><td>make</td><td>Any black PLA filament ?</td><td>—</td></tr><tr data-module="feeder" data-makebuy="make" data-search="prt-fdr-004 feeder 3d-printed part feeder rotor black, pla, 0.4mm any black pla filament ? na"><td><code>PRT-FDR-004</code> <span class="bom-badge bom-badge-draft">Needs review</span></td><td>feeder</td><td>feeder rotor</td><td class="bom-num">1</td><td>make</td><td>Any black PLA filament ?</td><td>—</td></tr><tr data-module="feeder" data-makebuy="make" data-search="pcb-fdr-001 feeder circuit board main feeder pcb add any relevant details  or description? na na"><td><code>PCB-FDR-001</code> <span class="bom-badge bom-badge-draft">Needs review</span></td><td>feeder</td><td>main feeder PCB</td><td class="bom-num">1</td><td>make</td><td>—</td><td>—</td></tr><tr data-module="feeder" data-makebuy="make" data-search="pcb-fdr-002 feeder circuit board feeder ir barrier pcb add any relevant details  or description? na na"><td><code>PCB-FDR-002</code> <span class="bom-badge bom-badge-draft">Needs review</span></td><td>feeder</td><td>feeder IR barrier PCB</td><td class="bom-num">1</td><td>make</td><td>—</td><td>—</td></tr><tr data-module="feeder" data-makebuy="buy" data-search="cmp-fdr-mot feeder purchased component stepper motor gotronic 14hm11-0404s gotronic 14hm11-0404s"><td><code>CMP-FDR-MOT</code></td><td>feeder</td><td>stepper motor</td><td class="bom-num">1</td><td>buy</td><td>Gotronic (14HM11-0404S)</td><td><a href="https://www.gotronic.fr/art-moteur-14hm11-0404s-23048.htm" target="_blank" rel="noopener noreferrer">Link ↗</a></td></tr><tr data-module="feeder" data-makebuy="buy" data-search="cbl-pico-3p-150mm feeder cable assembly 3-pos receptacle-to-receptacle, 1.25mm pitch, 28 awg, 150mm. molex 218112-0301 | 3 circuits | 1.25mm pitch | 150mm length | 28 awg | 1.0a/125v | female-female mouser electronics (molex) 218112-0301"><td><code>CBL-PICO-3P-150MM</code> <span class="bom-badge bom-badge-draft">Needs review</span></td><td>feeder</td><td>3-pos receptacle-to-receptacle, 1.25mm pitch, 28 AWG, 150mm.</td><td class="bom-num">1</td><td>buy</td><td>mouser electronics (molex) (218112-0301)</td><td><a href="https://www.mouser.fr/fr/ProductDetail/Molex/218112-0301?qs=QNEnbhJQKvY%2F74uPQcLYFw%3D%3D" target="_blank" rel="noopener noreferrer">Link ↗</a></td></tr><tr data-module="feeder" data-makebuy="buy" data-search="tbc-tape feeder adhesive / consumable tape for temporary picoblade cable positioning type tbc na na"><td><code>TBC-TAPE</code> <span class="bom-badge bom-badge-draft">Needs review</span></td><td>feeder</td><td>tape for temporary PicoBlade cable positioning</td><td class="bom-num">as required</td><td>buy</td><td>—</td><td>—</td></tr><tr data-module="light ring" data-makebuy="make" data-search="prt-lgt-001 light ring 3d-printed part light ring base black, pla, 0.4mm na na"><td><code>PRT-LGT-001</code></td><td>light ring</td><td>light ring base</td><td class="bom-num">1</td><td>make</td><td>—</td><td>—</td></tr><tr data-module="light ring" data-makebuy="make" data-search="prt-lgt-002 light ring 3d-printed part light ring cap black, pla, 0.4mm na na"><td><code>PRT-LGT-002</code></td><td>light ring</td><td>light ring cap</td><td class="bom-num">1</td><td>make</td><td>—</td><td>—</td></tr><tr data-module="light ring" data-makebuy="make" data-search="prt-lgt-003 light ring laser-cut part light diffuser / cover color, material? mm? cindar na"><td><code>PRT-LGT-003</code> <span class="bom-badge bom-badge-draft">Needs review</span></td><td>light ring</td><td>light diffuser / cover</td><td class="bom-num">1</td><td>make</td><td>CINDAR</td><td>—</td></tr><tr data-module="light ring" data-makebuy="make" data-search="pcb-lgt-001 light ring circuit board light ring pcb add any relevant details  or description? na na"><td><code>PCB-LGT-001</code> <span class="bom-badge bom-badge-draft">Needs review</span></td><td>light ring</td><td>light ring PCB</td><td class="bom-num">1</td><td>make</td><td>—</td><td>—</td></tr><tr data-module="photobeam gate" data-makebuy="make" data-search="prt-pbg-001 photobeam gate 3d-printed part custom 3d-printed photobeam passage color, pla, 0.4 mm nozzle ? any black pla filament ? na"><td><code>PRT-PBG-001</code> <span class="bom-badge bom-badge-draft">Needs review</span></td><td>photobeam gate</td><td>Custom 3D-printed photobeam passage</td><td class="bom-num">1</td><td>make</td><td>Any black PLA filament ?</td><td>—</td></tr><tr data-module="photobeam gate" data-makebuy="make" data-search="prt-pbg-002 photobeam gate laser-cut part custom laser-cut passage back cover 3mm satin black pmma cindar 486"><td><code>PRT-PBG-002</code> <span class="bom-badge bom-badge-draft">Needs review</span></td><td>photobeam gate</td><td>Custom laser-cut passage back cover</td><td class="bom-num">2</td><td>make</td><td>CINDAR (486)</td><td><a href="https://www.plexi-cindar.com/plexiglass-opaque/486-plexiglass-pmma-coule-noir-mat-3-mm-qualite-superieure.html" target="_blank" rel="noopener noreferrer">Link ↗</a></td></tr><tr data-module="photobeam gate" data-makebuy="make" data-search="pcb-pbg-001 photobeam gate circuit board custom pcb - beam gate controller add any relevant details na na"><td><code>PCB-PBG-001</code> <span class="bom-badge bom-badge-draft">Needs review</span></td><td>photobeam gate</td><td>Custom PCB - Beam gate controller</td><td class="bom-num">1</td><td>make</td><td>—</td><td>—</td></tr><tr data-module="photobeam gate" data-makebuy="make" data-search="pcb-pbg-002 photobeam gate circuit board custom pcb - ir beam-break array add any relevant details na na"><td><code>PCB-PBG-002</code> <span class="bom-badge bom-badge-draft">Needs review</span></td><td>photobeam gate</td><td>Custom PCB - IR beam-break array</td><td class="bom-num">2</td><td>make</td><td>—</td><td>—</td></tr><tr data-module="photobeam gate" data-makebuy="buy" data-search="pcb-pbg-002 photobeam gate cable assembly molex picoblade cable assembly, 6-pos receptacle-to-receptacle, 1.25mm pitch, 28 awg, 600mm. 6 circuits | 1.25mm pitch | 600mm length | 28 awg | 1.0a/125v | female-female mouser electronics (molex) 15134-0606"><td><code>PCB-PBG-002</code> <span class="bom-badge bom-badge-draft">Needs review</span></td><td>photobeam gate</td><td>Molex PicoBlade cable assembly, 6-pos receptacle-to-receptacle, 1.25mm pitch, 28 AWG, 600mm.</td><td class="bom-num">4</td><td>buy</td><td>mouser electronics (molex) (15134-0606)</td><td><a href="https://www.mouser.fr/fr/ProductDetail/Molex/15134-0606?qs=F%2F1Z9SgJL%252BXGHMSsv17LNQ%3D%3D" target="_blank" rel="noopener noreferrer">Link ↗</a></td></tr><tr data-module="screen" data-makebuy="make" data-search="prt-scr-001 screen 3d-printed part display frame black, pla, 0.4mm na na"><td><code>PRT-SCR-001</code></td><td>screen</td><td>display frame</td><td class="bom-num">1</td><td>make</td><td>—</td><td>—</td></tr><tr data-module="screen" data-makebuy="make" data-search="prt-scr-002 screen 3d-printed part display back cover black, pla, 0.4mm na na"><td><code>PRT-SCR-002</code></td><td>screen</td><td>display back cover</td><td class="bom-num">1</td><td>make</td><td>—</td><td>—</td></tr><tr data-module="screen" data-makebuy="make" data-search="pcb-scr-001 screen circuit board custom main screen pcb add any relevant details na na"><td><code>PCB-SCR-001</code> <span class="bom-badge bom-badge-draft">Needs review</span></td><td>screen</td><td>custom main screen PCB</td><td class="bom-num">1</td><td>make</td><td>—</td><td>—</td></tr><tr data-module="screen" data-makebuy="make" data-search="pcb-scr-002 screen circuit board ir circuit board 38 khz ir light-curtain board na na"><td><code>PCB-SCR-002</code> <span class="bom-badge bom-badge-draft">Needs review</span></td><td>screen</td><td>IR circuit board</td><td class="bom-num">2</td><td>make</td><td>—</td><td>—</td></tr><tr data-module="screen" data-makebuy="buy" data-search="cmp-scr-tft-2.8 screen purchased component tft lcd with touchscreen breakout board adafruit 2.8&quot; adafruit 1770"><td><code>CMP-SCR-TFT-2.8</code> <span class="bom-badge bom-badge-draft">Needs review</span></td><td>screen</td><td>TFT LCD with touchscreen breakout board</td><td class="bom-num">1</td><td>buy</td><td>adafruit (1770)</td><td><a href="https://www.adafruit.com/product/1770" target="_blank" rel="noopener noreferrer">Link ↗</a></td></tr><tr data-module="screen" data-makebuy="buy" data-search="cbl-pico-3p-50mm screen cable assembly molex picoblade cable assembly, 3-circuit, double-ended, 50mm length. 3 positions, 1.25mm pitch, 28 awg wire, receptacle-to-receptacle connection, white/natural housing. mouser electronics (molex) 538-15134-0300"><td><code>CBL-PICO-3P-50MM</code> <span class="bom-badge bom-badge-draft">Needs review</span></td><td>screen</td><td>Molex PicoBlade cable assembly, 3-circuit, double-ended, 50mm length.</td><td class="bom-num">2</td><td>buy</td><td>mouser electronics (molex) (538-15134-0300)</td><td><a href="https://www.mouser.fr/fr/ProductDetail/Molex/15134-0300?qs=lQAVKuKFhkLBenQanZjZ2Q%3D%3D" target="_blank" rel="noopener noreferrer">Link ↗</a></td></tr><tr data-module="water bottle mount" data-makebuy="make" data-search="prt-bmt-001 water bottle mount 3d-printed part custom 3d-printed bracket that mounts directly to the exterior wall to secure the water bottle. color, pla, 0.4 mm nozzle ? any black pla filament ? na"><td><code>PRT-BMT-001</code> <span class="bom-badge bom-badge-draft">Needs review</span></td><td>water bottle mount</td><td>Custom 3D-printed bracket that mounts directly to the exterior wall to secure the water bottle.</td><td class="bom-num">1</td><td>make</td><td>Any black PLA filament ?</td><td>—</td></tr><tr data-module="various" data-makebuy="buy" data-search="tol-hexkey-4mm various tool 4 mm hex key na na na"><td><code>TOL-HEXKEY-4MM</code></td><td>various</td><td>4 mm hex key</td><td class="bom-num">1</td><td>buy</td><td>—</td><td>—</td></tr><tr data-module="various" data-makebuy="buy" data-search="tbc-hexkey-2.5mm various tool 2.5 mm hex key long spherical-head metric hex key (allen key), 2.5mm size rs 235-2735"><td><code>TBC-HEXKEY-2.5MM</code></td><td>various</td><td>2.5 mm hex key</td><td class="bom-num">1</td><td>buy</td><td>RS (235-2735)</td><td><a href="https://uk.rs-online.com/web/p/hex-keys/2352735" target="_blank" rel="noopener noreferrer">Link ↗</a></td></tr><tr data-module="various (screen, light ring)" data-makebuy="buy" data-search="tol-forc- various (screen, light ring) tool precision stainless steel tweezers, serrated tips, 150mm length. 150mm overall length, stainless steel construction, straight serrated tips for general assembly and electronics handling. rs 545-187"><td><code>TOL-FORC-</code> <span class="bom-badge bom-badge-draft">Needs review</span></td><td>various (screen, light ring)</td><td>Precision stainless steel tweezers, serrated tips, 150mm length.</td><td class="bom-num">1</td><td>buy</td><td>RS (545-187)</td><td><a href="https://fr.rs-online.com/web/p/brucelles/0545187" target="_blank" rel="noopener noreferrer">Link ↗</a></td></tr><tr data-module="various (screen, light ring, water bottle mount, photobeam gate)" data-makebuy="buy" data-search="fst-m3x6 various (screen, light ring, water bottle mount, photobeam gate) fastening hardware a2 stainless steel button-head socket screw, m3 x 6mm, hex drive. m3 thread size, 6mm thread length, iso 7380 standard, a2 (304) stainless steel construction, 2mm hex socket size, dome/button head design. rs 874-0995"><td><code>FST-M3X6</code></td><td>various (screen, light ring, water bottle mount, photobeam gate)</td><td>A2 stainless steel button-head socket screw, M3 x 6mm, hex drive.</td><td class="bom-num">39</td><td>buy</td><td>RS (874-0995)</td><td><a href="https://fr.rs-online.com/web/p/vis-a-six-pans/8740995" target="_blank" rel="noopener noreferrer">Link ↗</a></td></tr><tr data-module="various (enclosure, feeder)" data-makebuy="buy" data-search="fst-m3x8 various (enclosure, feeder) fastening hardware m3x8 mm hex socket button screw stainless steel rs 183-8597"><td><code>FST-M3X8</code></td><td>various (enclosure, feeder)</td><td>M3x8 mm hex socket button screw</td><td class="bom-num">17</td><td>buy</td><td>RS (183-8597)</td><td><a href="https://uk.rs-online.com/web/p/socket-screws/1838597" target="_blank" rel="noopener noreferrer">Link ↗</a></td></tr><tr data-module="various (enclosure, light ring)" data-makebuy="buy" data-search="fst-m3x10 various (enclosure, light ring) fastening hardware m3x10 mm hex socket button screw stainless steel rs 7976266"><td><code>FST-M3X10</code> <span class="bom-badge bom-badge-draft">Needs review</span></td><td>various (enclosure, light ring)</td><td>M3x10 mm hex socket button screw</td><td class="bom-num">4</td><td>buy</td><td>RS (7976266)</td><td><a href="https://fr.rs-online.com/web/p/vis-a-six-pans/7976266" target="_blank" rel="noopener noreferrer">Link ↗</a></td></tr><tr data-module="various (enclosure, light ring)" data-makebuy="buy" data-search="fst-nut-m3-hex various (enclosure, light ring) fastening hardware m3 hex nut stainless steel rs 189-563"><td><code>FST-NUT-M3-HEX</code></td><td>various (enclosure, light ring)</td><td>M3 hex nut</td><td class="bom-num">42</td><td>buy</td><td>RS (189-563)</td><td><a href="https://fr.rs-online.com/web/p/ecrous-hexagonaux/0189563" target="_blank" rel="noopener noreferrer">Link ↗</a></td></tr><tr data-module="various (screen, light ring, water bottle mount, feeder)" data-makebuy="buy" data-search="fst-ins-m3-brass various (screen, light ring, water bottle mount, feeder) fastening hardware m3 brass threaded insert for plastics, tapered, flush install. m3 internal thread, brass alloy, tapered press-in/heat-stake installation (si / pennengineering iutb series). mouser electronics 824-iutb-m3"><td><code>FST-INS-M3-BRASS</code> <span class="bom-badge bom-badge-draft">Needs review</span></td><td>various (screen, light ring, water bottle mount, feeder)</td><td>M3 brass threaded insert for plastics, tapered, flush install.</td><td class="bom-num">100</td><td>buy</td><td>mouser electronics (824-IUTB-M3)</td><td><a href="https://www.mouser.fr/fr/ProductDetail/SI/IUTB-M3?qs=7MVldsJ5Uay0LzKdLqXQgg%3D%3D&amp;mgh=1&amp;vip=1" target="_blank" rel="noopener noreferrer">Link ↗</a></td></tr><tr data-module="tunnels" data-makebuy="" data-search="(missing id) tunnels  tunnel covver cut x 3 mm reduire taille ou seulement mettre les vises d&#x27;en haut  "><td><code>(missing ID)</code> <span class="bom-badge bom-badge-draft">Needs review</span></td><td>tunnels</td><td>tunnel covver cut x 3 MM</td><td class="bom-num">2</td><td></td><td>—</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<script>
+(function () {
+  var search = document.getElementById("bom-search");
+  var mod = document.getElementById("bom-module");
+  var mb = document.getElementById("bom-makebuy");
+  var tbody = document.getElementById("bom-tbody");
+  var count = document.getElementById("bom-count");
+  if (!tbody) return;
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll("tr"));
+  var total = rows.length;
+  var drafts = 41;
+  function filter() {
+    var q = (search.value || "").trim().toLowerCase();
+    var m = mod.value;
+    var k = mb.value;
+    var visible = 0;
+    rows.forEach(function (tr) {
+      var ok = (!m || tr.dataset.module === m)
+        && (!k || tr.dataset.makebuy === k)
+        && (!q || (tr.dataset.search || "").indexOf(q) !== -1);
+      tr.style.display = ok ? "" : "none";
+      if (ok) visible++;
+    });
+    count.textContent = "Showing " + visible + " of " + total + " rows (" + drafts + " flagged for review)";
+  }
+  search.addEventListener("input", filter);
+  mod.addEventListener("change", filter);
+  mb.addEventListener("change", filter);
+})();
+</script>
+</section>
+<section id="required-release-checks">
+<h2>Required release checks<a class="headerlink" href="#required-release-checks" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Every required row has a quantity, specification, make/buy value, and supplier or fabrication source.</p></li>
+<li><p>Every custom part points to an existing, correctly cased CAD/PCB file.</p></li>
+<li><p>Each identifier is unique and matches every tutorial that uses it.</p></li>
+<li><p>Hardware and document revisions are stated.</p></li>
+<li><p>Required and optional items are clearly separated.</p></li>
+<li><p>The CSV and XLSX contain equivalent data.</p></li>
+</ul>
+<p>Corrections belong in the <a class="reference external" href="https://github.com/Open-BeatBox/Open-BeatBox_Documentation/tree/main/source/build/assembly-tutorials">Documentation repository</a>, where the BOM is kept next to the manual. Each manual release therefore matches the exact tutorial and BOM source it was built from.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="quantities.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">How many boards and parts for 4, 8 or 12 boxes</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="assembly-tutorials/modules/mod-scr-assembly.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Screen Module Assembly Instructions</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, NERB team
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            <div class="icons">
+              <a class="muted-link " href="https://open-beatbox.github.io/" aria-label="Project Website">Website</a>
+              <a class="muted-link " href="https://github.com/Open-BeatBox" aria-label="GitHub">GitHub</a>
+              <a class="muted-link " href="https://github.com/Open-BeatBox/Open-BeatBox.github.io/discussions" aria-label="Discussions">Discussions</a>
+              
+            </div>
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Master bill of materials</a><ul>
+<li><a class="reference internal" href="#download">Download</a></li>
+<li><a class="reference internal" href="#browse-the-master-bom">Browse the Master BOM</a></li>
+<li><a class="reference internal" href="#required-release-checks">Required release checks</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=a1d499c2"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    </body>
+</html>

@@ -1,0 +1,760 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Flashing the module boards" href="flashing-cards.html"><link rel="prev" title="Mechanical files" href="mechanical.html">
+        <link rel="prefetch" href="../_static/beatbox-logo.png" as="image">
+        <link rel="prefetch" href="../_static/beatbox-logo-dark.png" as="image">
+
+    <link rel="shortcut icon" href="../_static/favicon.png"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+        <title>How to order PCBs for your first BEATBox V3 - Open-BEATBox Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=6c58ef8a" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --color-brand-primary: #0891b2;
+  --color-brand-content: #0e7490;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #67e8f9;
+  --color-brand-content: #67e8f9;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #67e8f9;
+  --color-brand-content: #67e8f9;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+<div class="announcement">
+  <aside class="announcement-content">
+     <a href="/" style="color:inherit;font-weight:600;text-decoration:none;">← Open-BEATBox Project Website</a> &nbsp;·&nbsp; <a href="/docs/beatbox-assembly-tutorial.html" style="color:inherit;text-decoration:underline;">Interactive Assembly Checklist</a> &nbsp;·&nbsp; <a href="https://github.com/Open-BeatBox" style="color:inherit;text-decoration:underline;">GitHub</a> 
+  </aside>
+</div>
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">Open-BEATBox Documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../_static/beatbox-logo.png" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../_static/beatbox-logo-dark.png" alt="Dark Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">Open-BEATBox Documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Understand</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">What is Open-BEATBox?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../how-it-works.html">How it works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Build</span></p>
+<ul class="current">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../build/index.html">Build your own Open-BEATBox</a><input aria-label="Toggle navigation of Build your own Open-BEATBox" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../build/assembly.html">Assembly tutorials</a><input aria-label="Toggle navigation of Assembly tutorials" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../build/assembly-tutorials/tutorials_index.html">Open-BEATBox Assembly Tutorials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../build/assembly-tutorials/conventions.html">Documentation and file conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../build/assembly-tutorials/modules/mod-frm-assembly.html">Assemble frame structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../build/assembly-tutorials/modules/mod-frm-assembly.html#enclosure-assembly-instructions">Enclosure Assembly Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../build/assembly-tutorials/modules/mod-bmt-assembly.html">Water Bottle Mount Assembly Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../build/assembly-tutorials/modules/mod-fdr-assembly.html">Feeder Module Assembly Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../build/assembly-tutorials/modules/mod-lgt-assembly.html">Light Ring Module Assembly Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../build/assembly-tutorials/modules/mod-pbg-assembly.html">Photobeam Gate Assembly Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../build/assembly-tutorials/modules/mod-scr-assembly.html">Screen Module Assembly Instructions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../build/bom.html">Master bill of materials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../build/quantities.html">How many boards and parts for 4, 8 or 12 boxes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../build/safety.html">Safety notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../build/fabrication.html">Fabrication</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../build/video-tutorials.html">Video tutorials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../build/first-power-up.html">First power-up and test</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">Hardware</a><input aria-label="Toggle navigation of Hardware" checked="" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="modules.html">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pcbs.html">Circuit boards (PCBs)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mechanical.html">Mechanical files</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">How to order PCBs for your first BEATBox V3</a></li>
+<li class="toctree-l2"><a class="reference internal" href="flashing-cards.html">Flashing the module boards</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Run and develop</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../software/index.html">Software</a><input aria-label="Toggle navigation of Software" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../software/install.html">Installing the PC application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../software/pc-app.html">Using the PC application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../software/stages.html">Training stages S1–S4</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../software/configuration.html">Configuring experiments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../software/data-output.html">Data output</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../software/firmware/index.html">Firmware</a><input aria-label="Toggle navigation of Firmware" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../software/firmware/architecture.html">Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../software/firmware/deploy.html">Deploying the firmware</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../software/firmware/cli.html">Validation command-line tool</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../software/firmware/can-intermodule-protocol.html">Inter-module CAN protocol</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../software/development.html">Developing the software</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../protocols/index.html">Protocols</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help and project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../project/index.html">Project</a><input aria-label="Toggle navigation of Project" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../project/repositories.html">Repositories and licences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../project/status.html">Status and open points</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing.html">Contributing</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/Open-BeatBox/Open-BeatBox_Documentation/blob/main/source/hardware/ordering-pcbs.md?plain=true" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/Open-BeatBox/Open-BeatBox_Documentation/edit/main/source/hardware/ordering-pcbs.md" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="how-to-order-pcbs-for-your-first-beatbox-v3">
+<h1>How to order PCBs for your first BEATBox V3<a class="headerlink" href="#how-to-order-pcbs-for-your-first-beatbox-v3" title="Link to this heading">¶</a></h1>
+<p>Never ordered a circuit board before? Start by preparing <strong>one quote for the main board</strong>. Once you know the steps, repeat them for the other board designs. You don’t need to install KiCad or open the design files to prepare the quote. You place the order from your own JLCPCB account: JLCPCB does not let one account share an order with another.</p>
+<p><strong>The designers recommend assembled boards.</strong> The supplier makes the board and fits the parts you approve. A <strong>bare board</strong> is just the board, with no electronic parts fitted. Choose bare boards only if someone in your lab can source and solder the parts.</p>
+<div class="important admonition">
+<p class="admonition-title">Production revision and settings confirmed (21 December 2026)</p>
+<p>The links below point to the <a class="reference external" href="https://github.com/Open-BeatBox/Open-BeatBox_Hardware/tree/87a6b8092e1dd36b6d9167515270c8ff339512f7/electronics">confirmed production file set</a> (ICM GitLab commit <code class="docutils literal notranslate"><span class="pre">ded4b8e</span></code>, 18 December 2026, confirmed by the ICM fab lab on 21 December 2026 for all eight V3 boards), and Step 3 below gives the confirmed JLCPCB fabrication and assembly settings.</p>
+<p>Boards from this revision have <strong>not been manufactured or tested yet</strong> (<a class="reference internal" href="pcbs.html#pcbs-status"><span class="std std-ref">Status of the board files (22 December 2026)</span></a>). Treat an order placed now as a first production run, and check component polarity and connector orientation in JLCPCB’s preview before paying.</p>
+</div>
+<section id="count-the-boards-you-need">
+<h2>1. Count the boards you need<a class="headerlink" href="#count-the-boards-you-need" title="Link to this heading">¶</a></h2>
+<p>Pick the number of <strong>standard V3 boxes</strong> you’re building. Each design is ordered separately. For example, two boxes need <strong>2 main boards, 4 screen controllers and 12 infrared curtains</strong>.</p>
+<div class="bb-planner" id="bb-order-planner">
+  <p><label for="bb-boxes"><strong>How many boxes?</strong></label>
+  <input type="number" id="bb-boxes" min="1" max="999" step="1" value="1" inputmode="numeric" style="width: 5rem"></p>
+  <p role="status" id="bb-order-total">1 standard V3 = 14 boards in total.</p>
+  <div class="bb-scroll" style="overflow-x: auto"><table class="docutils align-default">
+  <thead><tr><th scope="col">Board and files</th><th scope="col">Per box</th><th scope="col">For your build</th></tr></thead>
+  <tbody>
+<tr data-per-box="1"><th scope="row" style="text-align: left"><a href="https://github.com/Open-BeatBox/Open-BeatBox_Hardware/tree/87a6b8092e1dd36b6d9167515270c8ff339512f7/electronics/BB_RPI_shield_V1/production">Main board</a><small> BB_RPI_shield_V1</small></th><td>1</td><td class="bb-count">1</td></tr>
+<tr data-per-box="2"><th scope="row" style="text-align: left"><a href="https://github.com/Open-BeatBox/Open-BeatBox_Hardware/tree/87a6b8092e1dd36b6d9167515270c8ff339512f7/electronics/BB_screen_main_V1/production">Screen controller</a><small> BB_screen_main_V1</small></th><td>2</td><td class="bb-count">2</td></tr>
+<tr data-per-box="6"><th scope="row" style="text-align: left"><a href="https://github.com/Open-BeatBox/Open-BeatBox_Hardware/tree/87a6b8092e1dd36b6d9167515270c8ff339512f7/electronics/BB_IR_light_curtain_V2_38k/production">Infrared curtain</a><small> BB_IR_light_curtain_V2_38k</small></th><td>6</td><td class="bb-count">6</td></tr>
+<tr data-per-box="1"><th scope="row" style="text-align: left"><a href="https://github.com/Open-BeatBox/Open-BeatBox_Hardware/tree/87a6b8092e1dd36b6d9167515270c8ff339512f7/electronics/BB_feeder_main_V1/production">Pellet feeder controller</a><small> BB_feeder_main_V1</small></th><td>1</td><td class="bb-count">1</td></tr>
+<tr data-per-box="1"><th scope="row" style="text-align: left"><a href="https://github.com/Open-BeatBox/Open-BeatBox_Hardware/tree/87a6b8092e1dd36b6d9167515270c8ff339512f7/electronics/BB_feeder_IRBarrier_V1/production">Feeder pellet sensor</a><small> BB_feeder_IRBarrier_V1</small></th><td>1</td><td class="bb-count">1</td></tr>
+<tr data-per-box="1"><th scope="row" style="text-align: left"><a href="https://github.com/Open-BeatBox/Open-BeatBox_Hardware/tree/87a6b8092e1dd36b6d9167515270c8ff339512f7/electronics/BB_lighting_V1/production">Lighting ring</a><small> BB_lighting_V1</small></th><td>1</td><td class="bb-count">1</td></tr>
+<tr data-per-box="1"><th scope="row" style="text-align: left"><a href="https://github.com/Open-BeatBox/Open-BeatBox_Hardware/tree/87a6b8092e1dd36b6d9167515270c8ff339512f7/electronics/BB_tunnel_V1/production">Tunnel controller</a><small> BB_tunnel_V1</small></th><td>1</td><td class="bb-count">1</td></tr>
+<tr data-per-box="1"><th scope="row" style="text-align: left"><a href="https://github.com/Open-BeatBox/Open-BeatBox_Hardware/tree/87a6b8092e1dd36b6d9167515270c8ff339512f7/electronics/BB_nosepoke_V1/production">Nosepoke board <em>(optional)</em></a><small> BB_nosepoke_V1</small></th><td>1</td><td class="bb-count">1</td></tr>
+  </tbody></table></div>
+  <noscript><p>The total column is shown for one box. Multiply each quantity by the number of boxes you are building.</p></noscript>
+</div>
+<script>
+(() => {
+  const panel = document.getElementById("bb-order-planner");
+  const boxes = panel.querySelector("#bb-boxes");
+  const rows = Array.from(panel.querySelectorAll("tr[data-per-box]"));
+  function update() {
+    const n = Number(boxes.value);
+    if (!Number.isInteger(n) || n < 1 || n > 999) {
+      rows.forEach(row => row.querySelector(".bb-count").textContent = "—");
+      panel.querySelector("#bb-order-total").textContent = "Enter a whole number from 1 to 999.";
+      return;
+    }
+    let total = 0;
+    rows.forEach(row => {
+      const count = n * Number(row.dataset.perBox);
+      row.querySelector(".bb-count").textContent = count;
+      total += count;
+    });
+    panel.querySelector("#bb-order-total").textContent =
+      n + (n === 1 ? " standard V3 = " : " standard V3s = ") + total + " boards in total.";
+  }
+  boxes.addEventListener("input", update);
+  update();
+})();
+</script><p>These are the boards you need to build, <strong>not necessarily the quantities the supplier will sell</strong>. JLCPCB usually enforces a minimum PCB quantity (for example, 5 bare boards per design) while allowing a smaller assembled quantity (for example, 2 assembled boards out of 5). Record both numbers so you know how many spares you are paying for. The total above (14 boards/box) includes one <strong>optional</strong> nosepoke board (<code class="docutils literal notranslate"><span class="pre">BB_nosepoke_V1</span></code>), which is <strong>not required by default</strong> for a standard V3 box (<strong>13 boards/box</strong>, or <strong>26 boards for two standard boxes</strong> without nosepoke). For a build without another module, check <a class="reference internal" href="pcbs.html"><span class="doc">Circuit boards (PCBs)</span></a> and <a class="reference internal" href="../build/quantities.html"><span class="doc">How many boards and parts for 4, 8 or 12 boxes</span></a> rather than guessing which boards to remove.</p>
+</section>
+<section id="download-the-files-for-your-first-board">
+<h2>2. Download the files for your first board<a class="headerlink" href="#download-the-files-for-your-first-board" title="Link to this heading">¶</a></h2>
+<p>Start with the <strong>Main board</strong> folder above. Keep the files together in a folder named for that board and its revision (<code class="docutils literal notranslate"><span class="pre">ded4b8e</span></code>). On GitHub, open each file and use its download control; don’t copy the text from the web preview. <strong>Always use the ZIP, <code class="docutils literal notranslate"><span class="pre">bom.csv</span></code> and <code class="docutils literal notranslate"><span class="pre">positions.csv</span></code> from the same revision</strong> — do not mix files from older revisions (for example, feeder connector <code class="docutils literal notranslate"><span class="pre">J501</span></code> changed footprint and position in <code class="docutils literal notranslate"><span class="pre">ded4b8e</span></code>).</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>File you see</p></th>
+<th class="head"><p>What it tells the factory</p></th>
+<th class="head"><p>When to upload it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>The board’s <code class="docutils literal notranslate"><span class="pre">.zip</span></code> file (Gerbers and drill files)</p></td>
+<td><p>What shape to make the board and where to drill</p></td>
+<td><p>Always. Keep it zipped.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bom.csv</span></code> (bill of materials)</p></td>
+<td><p>Which electronic parts to fit</p></td>
+<td><p>Only for assembly</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">positions.csv</span></code> (component placement list, or CPL)</p></td>
+<td><p>Where each part goes, which way it faces and which side it goes on</p></td>
+<td><p>Only for assembly</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">designators.csv</span></code></p></td>
+<td><p>A reference list of the part labels printed on the board</p></td>
+<td><p>Keep for reference. It is not the CPL.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>ZIP won’t open or upload?</strong> If the download is a tiny text file, you probably got a Git LFS pointer. Download the actual ZIP from the file’s GitHub page, or clone the Hardware repository with <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">lfs</span> <span class="pre">install</span></code>. Don’t upload the pointer or a ZIP of the entire repository.</p>
+</section>
+<section id="prepare-the-quote-at-jlcpcb">
+<h2>3. Prepare the quote at JLCPCB<a class="headerlink" href="#prepare-the-quote-at-jlcpcb" title="Link to this heading">¶</a></h2>
+<section id="confirmed-fabrication-and-assembly-settings">
+<h3>Confirmed fabrication and assembly settings<a class="headerlink" href="#confirmed-fabrication-and-assembly-settings" title="Link to this heading">¶</a></h3>
+<p>The ICM fab lab confirmed the following JLCPCB settings on 21 December 2026 for all eight designs at revision <code class="docutils literal notranslate"><span class="pre">ded4b8e</span></code>:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Value to select</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>PCB Thickness</strong></p></td>
+<td><p><strong>1.6 mm</strong></p></td>
+<td><p>Applies to <strong>all eight boards</strong>, including the main board (<code class="docutils literal notranslate"><span class="pre">BB_RPI_shield_V1</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Surface Finish</strong></p></td>
+<td><p><strong>LeadFree HASL</strong></p></td>
+<td><p><strong>Change this from the default</strong> (see red underline in the reference screenshot below)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>All other PCB options</strong></p></td>
+<td><p><strong>Keep defaults</strong></p></td>
+<td><p>4 layers (auto-detected from Gerber ZIP), FR-4 TG135, 1 oz outer / 0.5 oz inner copper, green solder mask, white silkscreen, single PCB</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Assembly side — single-sided boards</strong></p></td>
+<td><p><strong>Top Side</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BB_RPI_shield_V1</span></code>, <code class="docutils literal notranslate"><span class="pre">BB_feeder_main_V1</span></code>, <code class="docutils literal notranslate"><span class="pre">BB_IR_light_curtain_V2_38k</span></code>, <code class="docutils literal notranslate"><span class="pre">BB_tunnel_V1</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Assembly side — double-sided boards</strong></p></td>
+<td><p><strong>Both Sides</strong> <em>(or Top Side + hand-solder bottom connectors)</em></p></td>
+<td><p><strong><code class="docutils literal notranslate"><span class="pre">BB_lighting_V1</span></code></strong> and <strong><code class="docutils literal notranslate"><span class="pre">BB_screen_main_V1</span></code></strong> require parts on both sides. JLCPCB can assemble both sides directly, or you can choose <strong>Top Side</strong> only and solder the bottom connectors yourself (see below)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Photo-interrupter boards</strong></p></td>
+<td><p><strong>Check bottom part in preview</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BB_feeder_IRBarrier_V1</span></code> (<code class="docutils literal notranslate"><span class="pre">U101</span></code>) and <code class="docutils literal notranslate"><span class="pre">BB_nosepoke_V1</span></code> (<code class="docutils literal notranslate"><span class="pre">U501</span></code>) place the through-hole <code class="docutils literal notranslate"><span class="pre">GP1A57HRJ00F</span></code> sensor on the bottom side in <code class="docutils literal notranslate"><span class="pre">positions.csv</span></code>; confirm in JLCPCB’s preview whether JLCPCB fits it or whether you solder it by hand</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Passives without an LCSC code</strong></p></td>
+<td><p><strong>Free choice (0603)</strong></p></td>
+<td><p>Standard resistors and capacitors with no LCSC code can use any matching <strong>0603</strong> part proposed by JLCPCB. Match package and voltage rating on the three larger capacitors (<code class="docutils literal notranslate"><span class="pre">C405</span></code>/<code class="docutils literal notranslate"><span class="pre">C406</span></code> 1210 on main; <code class="docutils literal notranslate"><span class="pre">C504</span></code> 1206 on feeder). Leave bare PCB test points (<code class="docutils literal notranslate"><span class="pre">TP*</span></code>) unpopulated</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<figure class="jlcpcb-screenshot align-default" id="id1">
+<a class="reference internal image-reference" href="../_images/jlcpcb-order-settings.png"><img alt="JLCPCB order form for BB_RPI_shield_V1 showing default 4-layer 1.6 mm settings, LeadFree HASL underlined in red, and Top Side PCB Assembly enabled" src="../_images/jlcpcb-order-settings.png" style="width: 680px;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Reference JLCPCB order settings</strong> (provided by the ICM fab lab for <code class="docutils literal notranslate"><span class="pre">BB_RPI_shield_V1</span></code>). Leave every PCB parameter at its default except <strong>Surface Finish</strong>, which is set to <strong>LeadFree HASL</strong> (underlined in red). Confirm <strong>1.6 mm</strong> thickness, enable <strong>PCB Assembly</strong>, and select the assembly side(s) for each board. Click the image to view full size.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="step-by-step-on-jlcpcb">
+<h3>Step-by-step on JLCPCB<a class="headerlink" href="#step-by-step-on-jlcpcb" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Upload the board ZIP first.</strong> In the preview, check that the board looks like the one you selected (outline, mounting holes, connector holes) and that <strong>4 layers</strong> are detected. Enter the PCB quantity for <strong>this design</strong>, not the total number of boards in the box.</p></li>
+<li><p><strong>Set the PCB parameters.</strong> Confirm <strong>PCB Thickness = 1.6 mm</strong>, change <strong>Surface Finish</strong> to <strong>LeadFree HASL</strong>, and leave all other PCB fabrication parameters at their defaults (as in the screenshot above).</p></li>
+<li><p><strong>Enable PCB Assembly (recommended).</strong> Toggle <strong>PCB Assembly</strong> on, set your assembled board quantity (<strong>PCBA Qty</strong>), and choose the assembly side(s):</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">BB_lighting_V1</span></code></strong> and <strong><code class="docutils literal notranslate"><span class="pre">BB_screen_main_V1</span></code></strong>: select <strong>Both Sides</strong> so JLCPCB fits the bottom connectors too — or select <strong>Top Side</strong> only if you prefer to buy and hand-solder those connectors yourself (see the DIY option below).</p></li>
+<li><p><strong>All other single-sided boards</strong>: select <strong>Top Side</strong>.</p></li>
+<li><p>Upload <code class="docutils literal notranslate"><span class="pre">bom.csv</span></code> as the <strong>BOM</strong> and <code class="docutils literal notranslate"><span class="pre">positions.csv</span></code> as the <strong>CPL</strong>. If you are ordering <strong>bare boards</strong>, leave PCB Assembly off and skip straight to Step 4.</p></li>
+</ul>
+</li>
+<li><p><strong>Match components and inspect the placement preview.</strong></p>
+<ul class="simple">
+<li><p><strong>0603 passives without an LCSC number:</strong> accept JLCPCB’s suggested matching <strong>0603</strong> resistors/capacitors (check the value and tolerance).</p></li>
+<li><p><strong>Larger capacitors without an LCSC number:</strong> on <code class="docutils literal notranslate"><span class="pre">BB_RPI_shield_V1</span></code> select matching <code class="docutils literal notranslate"><span class="pre">1210</span></code> parts for <code class="docutils literal notranslate"><span class="pre">C405</span></code> (<code class="docutils literal notranslate"><span class="pre">22</span> <span class="pre">µF</span></code>) and <code class="docutils literal notranslate"><span class="pre">C406</span></code> (<code class="docutils literal notranslate"><span class="pre">10</span> <span class="pre">µF,</span> <span class="pre">25</span> <span class="pre">V</span></code>); on <code class="docutils literal notranslate"><span class="pre">BB_feeder_main_V1</span></code> select a matching <code class="docutils literal notranslate"><span class="pre">1206</span></code> part for <code class="docutils literal notranslate"><span class="pre">C504</span></code> (<code class="docutils literal notranslate"><span class="pre">4.7</span> <span class="pre">µF,</span> <span class="pre">16</span> <span class="pre">V</span></code>).</p></li>
+<li><p><strong>Test points (<code class="docutils literal notranslate"><span class="pre">TP*</span></code>):</strong> <code class="docutils literal notranslate"><span class="pre">TP1/TP2/TP5</span></code> on <code class="docutils literal notranslate"><span class="pre">BB_IR_light_curtain_V2_38k</span></code> and <code class="docutils literal notranslate"><span class="pre">TP301–TP303</span></code> on <code class="docutils literal notranslate"><span class="pre">BB_tunnel_V1</span></code> / <code class="docutils literal notranslate"><span class="pre">BB_nosepoke_V1</span></code> are bare copper pads — mark them as do-not-populate.</p></li>
+<li><p><strong>Feeder IR barrier (<code class="docutils literal notranslate"><span class="pre">BB_feeder_IRBarrier_V1</span></code>):</strong> its <code class="docutils literal notranslate"><span class="pre">bom.csv</span></code> still lists manufacturer codes instead of LCSC codes for <code class="docutils literal notranslate"><span class="pre">J101</span></code> (<code class="docutils literal notranslate"><span class="pre">53048-0310</span></code>) and <code class="docutils literal notranslate"><span class="pre">U101</span></code> (<code class="docutils literal notranslate"><span class="pre">GP1A57HRJ00F</span></code>). Verify and select the matching parts in JLCPCB’s library (the other V3 boards use <code class="docutils literal notranslate"><span class="pre">C505275</span></code> for <code class="docutils literal notranslate"><span class="pre">53048-0310</span></code> and <code class="docutils literal notranslate"><span class="pre">C919627</span></code> for <code class="docutils literal notranslate"><span class="pre">GP1A57HRJ00F</span></code>).</p></li>
+<li><p><strong>Visual check:</strong> inspect the 2D/3D placement preview closely, paying special attention to <strong>connectors, LEDs, diodes and IC pin-1 orientation</strong>. See <a class="reference external" href="https://jlcpcb.com/help/article/advice-for-bom-and-cpl-files-preparation">JLCPCB’s BOM and placement guide</a>.</p></li>
+</ul>
+</li>
+</ol>
+<details>
+<summary><strong>Optional: hand-soldering the bottom connectors instead of Both-Sides assembly</strong></summary>
+<p>If you prefer to order <strong>Top Side</strong> assembly only on <code class="docutils literal notranslate"><span class="pre">BB_lighting_V1</span></code> and <code class="docutils literal notranslate"><span class="pre">BB_screen_main_V1</span></code> (for example to reduce assembly cost and solder the through-hole/bottom connectors yourself), purchase these connectors separately (or pin-compatible equivalents):</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Board</p></th>
+<th class="head"><p>Designators</p></th>
+<th class="head"><p>Part number</p></th>
+<th class="head text-right"><p>Quantity per box</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BB_lighting_V1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">J401</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">D09P24A4PA00LF</span></code> (DB9 male, right-angle)</p></td>
+<td class="text-right"><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BB_lighting_V1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">J402</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">D09S24A4PA00LF</span></code> (DB9 female, right-angle)</p></td>
+<td class="text-right"><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BB_screen_main_V1</span></code> (×2/box)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BOM401</span></code>, <code class="docutils literal notranslate"><span class="pre">BOM402</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">M20-7822046</span></code> (2×20 pin header)</p></td>
+<td class="text-right"><p>4</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>
+<details>
+<summary><strong>What if JLCPCB flags a named IC or connector as out of stock?</strong></summary>
+<p>Write down the designator (such as <code class="docutils literal notranslate"><span class="pre">U301</span></code> or <code class="docutils literal notranslate"><span class="pre">J401</span></code>), the LCSC code and the warning. Do <strong>not</strong> accept an automatic substitute for an IC, sensor, LED or connector without checking the footprint and pinout first — ask the BEATBox team in <a class="reference external" href="https://github.com/Open-BeatBox/Open-BeatBox.github.io/discussions">Discussions</a> whether to wait for restock, use a verified equivalent, or fit the part by hand.</p>
+</details>
+</section>
+</section>
+<section id="before-you-pay">
+<h2>4. Before you pay<a class="headerlink" href="#before-you-pay" title="Link to this heading">¶</a></h2>
+<p>If this is your first BEATBox order, save screenshots of your main-board quote and placement preview and double-check every item below before paying. Once your first board is confirmed, repeat Steps 2–3 for each remaining design and review total cost, shipping and lead time across all eight designs.</p>
+<p><strong>Don’t forget the parts that do not come in the PCB order.</strong> In addition to the assembled PCBs, order separately:</p>
+<ul class="simple">
+<li><p><strong>Light pipe <code class="docutils literal notranslate"><span class="pre">515-1049</span></code></strong> (Dialight <code class="docutils literal notranslate"><span class="pre">515-1049F</span></code>, <strong>1 per box</strong> for <code class="docutils literal notranslate"><span class="pre">BB_RPI_shield_V1</span></code>, designator <code class="docutils literal notranslate"><span class="pre">LG401</span></code>) — removed from the PCB assembly BOM; order and fit by hand.</p></li>
+<li><p><strong>Optional bottom connectors</strong> (<code class="docutils literal notranslate"><span class="pre">D09P24A4PA00LF</span></code>, <code class="docutils literal notranslate"><span class="pre">D09S24A4PA00LF</span></code>, <code class="docutils literal notranslate"><span class="pre">M20-7822046</span></code>, or equivalents) <strong>only if</strong> you chose Top-Side-only assembly for <code class="docutils literal notranslate"><span class="pre">BB_lighting_V1</span></code> / <code class="docutils literal notranslate"><span class="pre">BB_screen_main_V1</span></code>.</p></li>
+<li><p><strong>Displays, power supply, cables, feeder motor and enclosure:</strong> check the <a class="reference internal" href="../build/bom.html"><span class="doc">Master bill of materials</span></a> and the <a class="reference external" href="https://github.com/Open-BeatBox/Open-BeatBox_Hardware/blob/87a6b8092e1dd36b6d9167515270c8ff339512f7/electronics/README.md#additional-components-to-order">electronics parts list</a>. Order <strong>one DB9 cable per module, MAIN included</strong> (6 cables for a standard box without nosepoke; 7 with nosepoke). The specified standard feeder motor is the <a class="reference external" href="https://www.gotronic.fr/art-moteur-14hm11-0404s-23048.htm">Gotronic 14HM11-0404S</a> (code 31115).</p></li>
+</ul>
+<details>
+<summary><strong>Quick check before placing the order</strong></summary>
+<ul class="simple">
+<li><p>All files come from the confirmed <code class="docutils literal notranslate"><span class="pre">ded4b8e</span></code> revision (<code class="docutils literal notranslate"><span class="pre">Open-BeatBox_Hardware</span></code> snapshot <code class="docutils literal notranslate"><span class="pre">87a6b80</span></code>) — no mixing of old and new ZIP/BOM/CPL files.</p></li>
+<li><p><strong>PCB Thickness = 1.6 mm</strong> and <strong>Surface Finish = LeadFree HASL</strong> are set on every board; all other fabrication options are left at default.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">BB_lighting_V1</span></code></strong> and <strong><code class="docutils literal notranslate"><span class="pre">BB_screen_main_V1</span></code></strong> are set to <strong>Both Sides</strong> assembly (or you have added <code class="docutils literal notranslate"><span class="pre">D09P24A4PA00LF</span></code>, <code class="docutils literal notranslate"><span class="pre">D09S24A4PA00LF</span></code> and <code class="docutils literal notranslate"><span class="pre">M20-7822046</span></code> to your separate parts order).</p></li>
+<li><p>Component orientation (connectors, LEDs, diodes, ICs) is verified in JLCPCB’s placement preview.</p></li>
+<li><p>The quote has the right PCB/PCBA quantity for each design, and any supplier minimum spares are accounted for.</p></li>
+<li><p>Separate orders cover the <strong><code class="docutils literal notranslate"><span class="pre">515-1049</span></code></strong> light pipe, TFT screens, 12 V power supply, PicoBlade/DB9/USB-C cables, <code class="docutils literal notranslate"><span class="pre">14HM11-0404S</span></code> feeder motor and enclosure parts.</p></li>
+</ul>
+</details>
+</section>
+<section id="when-the-boards-arrive">
+<h2>When the boards arrive<a class="headerlink" href="#when-the-boards-arrive" title="Link to this heading">¶</a></h2>
+<p>Count the boards and check for visible damage, unexpected missing parts or connectors facing the wrong way. Keep a note of the revision you ordered (<code class="docutils literal notranslate"><span class="pre">ded4b8e</span></code>), and for the main board confirm its revision (<a class="reference internal" href="pcbs.html#pcbs-status"><span class="std std-ref">Status of the board files (22 December 2026)</span></a>). <strong>Before flashing</strong>, confirm that the firmware pin map matches the physical board revision, especially the main board (<a class="reference internal" href="../project/status.html"><span class="doc">Status and open points</span></a>, H8). If the pin-map disposition is still open, ask the maintainers before following <a class="reference internal" href="flashing-cards.html"><span class="doc">Flashing the module boards</span></a>.</p>
+<details>
+<summary><strong>For the lab reviewer: file-level reference at revision ded4b8e</strong></summary>
+<p>The confirmed production snapshot (<code class="docutils literal notranslate"><span class="pre">ded4b8e</span></code>, published at <code class="docutils literal notranslate"><span class="pre">Open-BeatBox_Hardware</span></code> commit <code class="docutils literal notranslate"><span class="pre">87a6b80</span></code>) has four copper layers and 1.6 mm board thickness across all eight designs. Its placement lists still include mechanical holes (<code class="docutils literal notranslate"><span class="pre">H*</span></code>), test points (<code class="docutils literal notranslate"><span class="pre">TP*</span></code>), jumpers (<code class="docutils literal notranslate"><span class="pre">JP*</span></code>) and some unpopulated header positions that have no BOM line. See the <a class="reference external" href="https://github.com/Open-BeatBox/Open-BeatBox_Hardware/blob/87a6b8092e1dd36b6d9167515270c8ff339512f7/electronics/README.md">versioned hardware README</a> and <a class="reference internal" href="pcbs.html"><span class="doc">Circuit boards (PCBs)</span></a> for the board-level reference.</p>
+<p><strong>Placement entries by side</strong>, read from the <code class="docutils literal notranslate"><span class="pre">Layer</span></code> column of <code class="docutils literal notranslate"><span class="pre">positions.csv</span></code> at <code class="docutils literal notranslate"><span class="pre">ded4b8e</span></code>:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Board</p></th>
+<th class="head text-right"><p>Placement entries on top</p></th>
+<th class="head"><p>Placement entries on bottom</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BB_RPI_shield_V1</span></code></p></td>
+<td class="text-right"><p>135</p></td>
+<td><p>none <em>(light pipe <code class="docutils literal notranslate"><span class="pre">LG401</span></code> removed; ordered and fitted by user)</em></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BB_feeder_main_V1</span></code></p></td>
+<td class="text-right"><p>107</p></td>
+<td><p>none <em>(terminal block <code class="docutils literal notranslate"><span class="pre">J501</span></code> updated with <code class="docutils literal notranslate"><span class="pre">C2757925</span></code>)</em></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BB_feeder_IRBarrier_V1</span></code></p></td>
+<td class="text-right"><p>4</p></td>
+<td><p>1 (<code class="docutils literal notranslate"><span class="pre">U101</span></code>, through-hole photo-interrupter <code class="docutils literal notranslate"><span class="pre">GP1A57HRJ00F</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BB_lighting_V1</span></code></p></td>
+<td class="text-right"><p>103</p></td>
+<td><p>2 (<code class="docutils literal notranslate"><span class="pre">J401</span></code> <code class="docutils literal notranslate"><span class="pre">C75752</span></code>, <code class="docutils literal notranslate"><span class="pre">J402</span></code> <code class="docutils literal notranslate"><span class="pre">C183530</span></code> — DB9 connectors)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BB_screen_main_V1</span></code></p></td>
+<td class="text-right"><p>85</p></td>
+<td><p>2 (<code class="docutils literal notranslate"><span class="pre">BOM401</span></code>, <code class="docutils literal notranslate"><span class="pre">BOM402</span></code> — <code class="docutils literal notranslate"><span class="pre">M20-7822046</span></code>, <code class="docutils literal notranslate"><span class="pre">C7499336</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BB_IR_light_curtain_V2_38k</span></code></p></td>
+<td class="text-right"><p>29</p></td>
+<td><p>none</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BB_tunnel_V1</span></code></p></td>
+<td class="text-right"><p>85</p></td>
+<td><p>none</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BB_nosepoke_V1</span></code></p></td>
+<td class="text-right"><p>82</p></td>
+<td><p>1 (<code class="docutils literal notranslate"><span class="pre">U501</span></code>, through-hole photo-interrupter <code class="docutils literal notranslate"><span class="pre">GP1A57HRJ00F</span></code>, <code class="docutils literal notranslate"><span class="pre">C919627</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Positions without a BOM line.</strong> On seven boards <code class="docutils literal notranslate"><span class="pre">positions.csv</span></code> lists designators that <code class="docutils literal notranslate"><span class="pre">bom.csv</span></code> does not: mounting holes (<code class="docutils literal notranslate"><span class="pre">H*</span></code>), test points (<code class="docutils literal notranslate"><span class="pre">TP*</span></code>), jumpers (<code class="docutils literal notranslate"><span class="pre">JP*</span></code>, on the screen board only) and, on six of the boards, one unpopulated connector (<code class="docutils literal notranslate"><span class="pre">J204</span></code>, <code class="docutils literal notranslate"><span class="pre">J303</span></code> or <code class="docutils literal notranslate"><span class="pre">J304</span></code>). All 547 BOM designators across the eight boards have a matching entry in <code class="docutils literal notranslate"><span class="pre">positions.csv</span></code>.</p>
+<p><strong>LCSC part numbers.</strong> Across the eight <code class="docutils literal notranslate"><span class="pre">bom.csv</span></code> files at <code class="docutils literal notranslate"><span class="pre">ded4b8e</span></code>, seven of eight boards now have valid LCSC <code class="docutils literal notranslate"><span class="pre">C…</span></code> numbers for every named component (77 existing designators updated across six boards compared with <code class="docutils literal notranslate"><span class="pre">3732b3d</span></code>):</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Board</p></th>
+<th class="head text-right"><p>Rows in <code class="docutils literal notranslate"><span class="pre">bom.csv</span></code></p></th>
+<th class="head text-right"><p>Components on one board</p></th>
+<th class="head text-right"><p>Rows with an LCSC number</p></th>
+<th class="head text-right"><p>Rows with other text in the LCSC column</p></th>
+<th class="head text-right"><p>Rows with an empty LCSC column</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BB_RPI_shield_V1</span></code></p></td>
+<td class="text-right"><p>50</p></td>
+<td class="text-right"><p>121</p></td>
+<td class="text-right"><p>28</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>22</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BB_feeder_main_V1</span></code></p></td>
+<td class="text-right"><p>41</p></td>
+<td class="text-right"><p>93</p></td>
+<td class="text-right"><p>23</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>18</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BB_feeder_IRBarrier_V1</span></code></p></td>
+<td class="text-right"><p>5</p></td>
+<td class="text-right"><p>5</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>3</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BB_lighting_V1</span></code></p></td>
+<td class="text-right"><p>35</p></td>
+<td class="text-right"><p>91</p></td>
+<td class="text-right"><p>20</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>15</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BB_screen_main_V1</span></code></p></td>
+<td class="text-right"><p>28</p></td>
+<td class="text-right"><p>66</p></td>
+<td class="text-right"><p>17</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>11</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BB_IR_light_curtain_V2_38k</span></code></p></td>
+<td class="text-right"><p>13</p></td>
+<td class="text-right"><p>27</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>5</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BB_tunnel_V1</span></code></p></td>
+<td class="text-right"><p>31</p></td>
+<td class="text-right"><p>73</p></td>
+<td class="text-right"><p>17</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>14</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BB_nosepoke_V1</span></code></p></td>
+<td class="text-right"><p>31</p></td>
+<td class="text-right"><p>71</p></td>
+<td class="text-right"><p>16</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>15</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Only <code class="docutils literal notranslate"><span class="pre">BB_feeder_IRBarrier_V1</span></code> (unchanged in <code class="docutils literal notranslate"><span class="pre">ded4b8e</span></code>) still carries manufacturer strings in the LCSC column (<code class="docutils literal notranslate"><span class="pre">J101</span></code>: <code class="docutils literal notranslate"><span class="pre">53048-0310</span></code>; <code class="docutils literal notranslate"><span class="pre">U101</span></code>: <code class="docutils literal notranslate"><span class="pre">GP1A57HRJ00F</span></code>). Empty cells across all eight boards are 340 standard <code class="docutils literal notranslate"><span class="pre">0603</span></code> passives (free choice in JLCPCB’s library), three larger SMD capacitors (<code class="docutils literal notranslate"><span class="pre">C405</span></code>/<code class="docutils literal notranslate"><span class="pre">C406</span></code> <code class="docutils literal notranslate"><span class="pre">1210</span></code> on <code class="docutils literal notranslate"><span class="pre">BB_RPI_shield_V1</span></code>; <code class="docutils literal notranslate"><span class="pre">C504</span></code> <code class="docutils literal notranslate"><span class="pre">1206</span></code> on <code class="docutils literal notranslate"><span class="pre">BB_feeder_main_V1</span></code>), and nine bare PCB test points (<code class="docutils literal notranslate"><span class="pre">TP*</span></code>, do not populate). See <a class="reference internal" href="../build/quantities.html"><span class="doc">How many boards and parts for 4, 8 or 12 boxes</span></a> for the consolidated part counts across multiple boxes.</p>
+</details>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="flashing-cards.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Flashing the module boards</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="mechanical.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Mechanical files</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, NERB team
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            <div class="icons">
+              <a class="muted-link " href="https://open-beatbox.github.io/" aria-label="Project Website">Website</a>
+              <a class="muted-link " href="https://github.com/Open-BeatBox" aria-label="GitHub">GitHub</a>
+              <a class="muted-link " href="https://github.com/Open-BeatBox/Open-BeatBox.github.io/discussions" aria-label="Discussions">Discussions</a>
+              
+            </div>
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">How to order PCBs for your first BEATBox V3</a><ul>
+<li><a class="reference internal" href="#count-the-boards-you-need">1. Count the boards you need</a></li>
+<li><a class="reference internal" href="#download-the-files-for-your-first-board">2. Download the files for your first board</a></li>
+<li><a class="reference internal" href="#prepare-the-quote-at-jlcpcb">3. Prepare the quote at JLCPCB</a><ul>
+<li><a class="reference internal" href="#confirmed-fabrication-and-assembly-settings">Confirmed fabrication and assembly settings</a></li>
+<li><a class="reference internal" href="#step-by-step-on-jlcpcb">Step-by-step on JLCPCB</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#before-you-pay">4. Before you pay</a></li>
+<li><a class="reference internal" href="#when-the-boards-arrive">When the boards arrive</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=a1d499c2"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    </body>
+</html>
