@@ -17,9 +17,15 @@ const HeroSection: React.FC<Props> = ({ hero }) => {
       ? hero.ctas
       : [hero.primaryCta, hero.secondaryCta, hero.tertiaryCta].filter(Boolean);
 
+  const hasMedia = hasVideo || hasImage;
+
   return (
-    <section className="hero relative overflow-hidden rounded-3xl bg-slate-950 p-8 text-white shadow-xl">
-      {(hasVideo || hasImage) && (
+    <section
+      className={`hero relative overflow-hidden rounded-3xl shadow-xl ${
+        hasMedia ? "bg-slate-950 p-8 text-white" : "hero-compact p-6 md:p-10"
+      }`}
+    >
+      {hasMedia && (
         <div className="hero-media" aria-hidden>
           {hasVideo ? (
             <video
@@ -44,7 +50,7 @@ const HeroSection: React.FC<Props> = ({ hero }) => {
           ) : null}
         </div>
       )}
-      <div className="hero-overlay" aria-hidden />
+      {hasMedia && <div className="hero-overlay" aria-hidden />}
       <div className="hero-content relative z-10">
         <p className="hero-eyebrow">{hero.eyebrow || "Open-BEATBox"}</p>
         <h1 className="hero-title">

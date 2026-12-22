@@ -23,9 +23,9 @@ const Blog: React.FC<BlogProps> = ({ post, posts }) => {
         <div className="space-y-3">
           {posts.map((p) => (
             <Link key={p.path} href={p.path} className="sidebar-link">
-              <p className="font-semibold text-white">{p.title}</p>
+              <p className="font-semibold" style={{ color: "var(--text-strong)" }}>{p.title}</p>
               {p.publishAt && (
-                <p className="text-xs text-slate-300">
+                <p className="text-xs" style={{ color: "var(--text-muted)" }}>
                   {new Date(p.publishAt).toLocaleDateString()}
                 </p>
               )}
@@ -38,7 +38,7 @@ const Blog: React.FC<BlogProps> = ({ post, posts }) => {
           <>
             <h1 className="article-title">{post.title}</h1>
             {post.publishAt && (
-              <p className="text-sm text-slate-300">
+              <p className="text-sm" style={{ color: "var(--text-muted)" }}>
                 Published {new Date(post.publishAt).toLocaleDateString()}
               </p>
             )}

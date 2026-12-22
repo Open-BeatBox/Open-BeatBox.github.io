@@ -48,8 +48,13 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r docs/requirements.txt
 
-      - name: Build Sphinx manual with warnings as errors
-        run: python -m sphinx -W --keep-going -b html -d docs/_build/ci-doctrees docs/source site/public/docs/manual
+      - name: Build Sphinx manual cleanly (warnings as errors)
+        run: |
+          rm -rf site/public/docs/manual
+          python -m sphinx -W --keep-going -b html -d docs/_build/ci-doctrees docs/source site/public/docs/manual
+
+      - name: Generate interactive assembly tutorial from manual sources
+        run: python docs/tools/build_interactive_tutorial.py --out site/public/docs/beatbox-assembly-tutorial.html
 
       - name: Type-check website
         run: npm run type-check
@@ -69,6 +74,9 @@ jobs:
         run: |
           test -f site/out/index.html
           test -f site/out/docs/manual/index.html
+          test -f site/out/docs/beatbox-assembly-tutorial.html
           test -f site/out/docs/beatbox-assembly-sop.html
+          test -f site/out/images/beatbox-og-default.png
           grep -q "Open-BEATBox" site/out/index.html
           grep -q "Open-BEATBox" site/out/docs/manual/index.html
+          grep -q "/docs/manual/index.html" site/out/sitemap.xml

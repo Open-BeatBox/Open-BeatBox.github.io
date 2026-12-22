@@ -15,25 +15,25 @@ sections:
   - type: "quickLinks"
     variant: "emoji"
     items:
-      - label: "Documentation"
-        href: "https://open-beatbox.github.io/docs/manual/"
+      - label: "Manual"
+        href: "/docs/manual/"
         image: "/images/open-book.png"
-        alt: "Documentation"
+        alt: "Documentation manual"
         icon: "📘"
       - label: "Build your own"
-        href: "https://open-beatbox.github.io/docs/manual/build/"
+        href: "/docs/manual/build/"
         image: "/images/list.png"
         alt: "Build your own"
         icon: "✅"
-      - label: "User Interface"
-        href: "https://github.com/Open-BeatBox/Open-BeatBox_Software"
+      - label: "Software & GUI"
+        href: "/docs/manual/software/pc-app.html"
         image: "/images/web.png"
-        alt: "GUI"
+        alt: "Software and GUI"
         icon: "🖥️"
-      - label: "Github"
-        href: "https://github.com/Open-BeatBox/Open-BeatBox.github.io"
+      - label: "GitHub"
+        href: "https://github.com/Open-BeatBox"
         image: "/images/github.png"
-        alt: "Github"
+        alt: "Open-BEATBox GitHub Organization"
         icon: "<>"
   - type: "stats"
     items:
@@ -51,7 +51,7 @@ sections:
         body: "Feeder, screen, tunnel, lighting, and sensor modules."
       - value: "Low-cost"
         label: "Accessible fabrication"
-        body: "for reproducible deployments, approximately 600€ for one system (provisional estimate)."
+        body: "For reproducible deployments, approximately 600€ for one system (provisional estimate)."
   - type: "cards"
     title: "Why it matters"
     variant: "accent"
@@ -85,7 +85,7 @@ sections:
     title: "Gallery"
     subtitle: "Selected Open-BEATBox renders, build photos, modules, electronics, and GUI screens."
     ctaLabel: "Open full gallery"
-    ctaHref: "https://open-beatbox.github.io/gallery"
+    ctaHref: "/gallery/"
     items:
       - src: "/images/BB_Full-1.jpg"
         alt: "Completed Open-BEATBox front view"
@@ -135,11 +135,11 @@ sections:
   - type: "mediaSplit"
     title: "Video examples"
     eyebrow: "In-lab recording"
-    body: "Short real-life demo clip showing Open-BEATBox in use."
+    body: "Short real-life Bonsai-RX tracking and desktop monitoring demo recorded alongside an Open-BEATBox session."
     media:
       - src: "/images/beatbox-modules-demo.mp4"
-        alt: "Live demo GIF of Open-BEATBox"
-        caption: "Live Open-BEATBox module demo."
+        alt: "Bonsai-RX live overhead tracking and monitoring demo"
+        caption: "Bonsai-RX live overhead tracking workflow demo."
   - type: "viewer"
     title: "System Presentation"
     subtitle: "Inline deck preview with a direct download link."
@@ -154,7 +154,7 @@ sections:
 
       Centre de Recherche en Neurosciences de Lyon (CRNL)
       Located in: Centre Hospitalier Le Vinatier
-      Address: CRNL - CH Le Vinatier - [Bâtiment 462 - Neurocampus, 95 Bd Pinel, 69500 Bron](https://share.google/MSlKKKMuVHyNgxXI9)
+      Address: CRNL - CH Le Vinatier - [Bâtiment 462 - Neurocampus, 95 Bd Pinel, 69500 Bron](https://www.openstreetmap.org/search?query=95+Boulevard+Pinel+69500+Bron+France)
   - type: "columns"
     title: "Credits"
     columns:
@@ -216,9 +216,9 @@ sections:
       - question: "What is Open-BEATBox designed for?"
         answer: "Open-BEATBox is designed for 24/7 home-cage operant conditioning, longitudinal behavioral monitoring, and modular task development."
       - question: "How is Open-BEATBox different from other operant or home-cage systems?"
-        answer: "Open-BEATBox brings together features usually found only separately in other systems. It runs fully autonomous 24/7 operant conditioning directly inside the home cage, preserving natural day-night rhythms and minimizing handling stress. It is entirely open-source (hardware, CAD, firmware, software, and documentation), low-cost (approximately 600€ per system, a provisional estimate), and fast to build (about 2 hours from scratch, also provisional). Its modular design—feeders, screens, nosepokes, IR barriers, lighting, and tunnels—lets you reconfigure tasks without redesigning the whole setup, and it is built to interoperate with other open tools (camera monitoring, Bonsai, Open Ephys, pyControl-style logic, and Arduino/Raspberry Pi modules) rather than locking you into a closed ecosystem."
+        answer: "Open-BEATBox brings together features usually found only separately in other systems. It runs autonomous 24/7 operant conditioning directly inside the home cage, preserving natural day-night rhythms and minimizing handling stress. It is open-source (hardware, CAD, firmware, software, and documentation), low-cost (approximately 600€ per system, provisional estimate), and modular (feeders, screens, nosepokes, IR barriers, lighting, and tunnels). Its open CAN bus and CSV outputs are designed to facilitate custom extensions alongside other open neuroscience tools rather than locking labs into a closed ecosystem."
       - question: "Can I build Open-BEATBox myself?"
-        answer: "Yes. Start with the [step-by-step build guide](https://open-beatbox.github.io/docs/manual/build/), download the Master BOM, and follow the six module-level tutorials. Cost and build-time estimates remain provisional until the current BOM and build are formally validated."
+        answer: "Yes. Start with the [step-by-step build guide](/docs/manual/build/), review the [Master BOM](/docs/manual/build/bom.html), and follow the six module-level tutorials (or the [interactive bench checklist](/docs/beatbox-assembly-tutorial.html)). Cost and build-time estimates remain provisional until the current BOM and final production boards are formally validated."
       - question: "Does Open-BEATBox reduce daily experimenter intervention?"
         answer: "Yes. Animals can live in the Open-BEATBox for weeks and engage voluntarily with tasks, while events, rewards, sensors, and performance data are logged automatically. You can track everything from your home/desk computer without interfering with experiments."
       - question: "What can be customized?"
@@ -228,6 +228,6 @@ sections:
       - question: "Why is a longitudinal approach more respectful of naturalistic behaviors?"
         answer: "Longitudinal home-cage testing lets animals engage with tasks voluntarily across their own day-night rhythms, instead of being repeatedly handled and moved into short experimenter-controlled sessions. This preserves more natural motivation, activity timing, and adaptation while reducing avoidable disturbance."
       - question: "Which other open-source systems can be incorporated into the Open-BEATBox environment?"
-        answer: "Open-BEATBox is designed to interoperate with open-source behavioral and neuroscience tools when protocols need them, including camera-based home-cage monitoring, Bonsai workflows, Open Ephys acquisition, pyControl-style task logic, and custom Arduino/Raspberry Pi sensor or actuator modules."
+        answer: "Open-BEATBox is built on open hardware (RP2040 + CAN bus) and plain CSV outputs so labs can extend it alongside external tools such as overhead cameras or Bonsai tracking workflows. In the current public release (`biorxiv-v1` / `V0.0.rc`), external video or TTL synchronisation is not built in and must be added by the user; see [Status and open points](/docs/manual/project/status.html)."
 ---
 Open-BEATBox is an open-source platform for ecological home-cage behavioral experiments.
