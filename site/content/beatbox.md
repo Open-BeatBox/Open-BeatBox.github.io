@@ -36,7 +36,7 @@ sections:
         body: |
           Open-BEATBox is built from independent modules in a laser-cut plexiglass enclosure with 3D-printed parts: a **feeder**, two **touch/response screens**, a **photobeam gate (tunnel)**, a **lighting** module with white, red and infrared LEDs, and a **main module** that links the box to your PC. An optional **nosepoke** module is also available.
 
-          Every module has a custom circuit board built around an **RP2040** microcontroller and a **CAN bus** controller. Eight board designs (KiCad) and the mechanical design (CAD, V3) are published as release `biorxiv-v1`. A later revision of the main board has been identified as the final electronics; it is on the `main` branch of the Hardware repository, and its boards have not been manufactured or tested. The mechanical design is still being revised. The box runs from a single 12 V supply.
+          Every module has a custom circuit board built around an **RP2040** microcontroller and a **CAN bus** controller. Eight board designs (KiCad) and the mechanical design (CAD, V3) are published as release `biorxiv-v1`. The confirmed production electronics revision (with the main-board pin update and JLCPCB part-number corrections) is on the `main` branch of the Hardware repository, with confirmed fabrication and assembly settings in the [PCB ordering guide](/docs/manual/hardware/ordering-pcbs.html); boards from this revision have not been manufactured or tested yet. The mechanical design is still being revised. The box runs from a single 12 V supply.
 
           See the [hardware chapter of the manual](/docs/manual/hardware/index.html).
       - heading: "Software stack"
@@ -51,8 +51,8 @@ sections:
         description: "Hardware, Software and Documentation as described in the preprint, archived on Zenodo."
       - label: "V0.0.rc – Firmware and PC application release candidate"
         description: "On the `main` branch of the Software repository for extensive testing. Not a validated release."
-      - label: "Final circuit boards – being ordered"
-        description: "The final electronics files are identified; only the main board changed in the last revision. The boards are not manufactured or tested yet."
+      - label: "Final circuit boards – ready to order"
+        description: "The production electronics revision (`ded4b8e`) and JLCPCB ordering settings are confirmed and published on `main`. Boards from this revision are not manufactured or tested yet."
       - label: "Mechanics – revision in progress"
         description: "The mechanical design is not final."
 ---
